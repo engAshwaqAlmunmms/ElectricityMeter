@@ -1,0 +1,597 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EDE5B6622C6FB8BD00B5354B /* ElectricityMeterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B6612C6FB8BD00B5354B /* ElectricityMeterApp.swift */; };
+		EDE5B6642C6FB8BD00B5354B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B6632C6FB8BD00B5354B /* ContentView.swift */; };
+		EDE5B6662C6FB8BF00B5354B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EDE5B6652C6FB8BF00B5354B /* Assets.xcassets */; };
+		EDE5B6692C6FB8BF00B5354B /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EDE5B6682C6FB8BF00B5354B /* Preview Assets.xcassets */; };
+		EDE5B6732C6FB8BF00B5354B /* ElectricityMeterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B6722C6FB8BF00B5354B /* ElectricityMeterTests.swift */; };
+		EDE5B67D2C6FB8BF00B5354B /* ElectricityMeterUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B67C2C6FB8BF00B5354B /* ElectricityMeterUITests.swift */; };
+		EDE5B67F2C6FB8BF00B5354B /* ElectricityMeterUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B67E2C6FB8BF00B5354B /* ElectricityMeterUITestsLaunchTests.swift */; };
+		EDE5B68C2C6FEC6600B5354B /* ContentViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B68B2C6FEC6600B5354B /* ContentViewViewModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EDE5B66F2C6FB8BF00B5354B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EDE5B6562C6FB8BD00B5354B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EDE5B65D2C6FB8BD00B5354B;
+			remoteInfo = ElectricityMeter;
+		};
+		EDE5B6792C6FB8BF00B5354B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EDE5B6562C6FB8BD00B5354B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EDE5B65D2C6FB8BD00B5354B;
+			remoteInfo = ElectricityMeter;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		EDE5B65E2C6FB8BD00B5354B /* ElectricityMeter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ElectricityMeter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EDE5B6612C6FB8BD00B5354B /* ElectricityMeterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterApp.swift; sourceTree = "<group>"; };
+		EDE5B6632C6FB8BD00B5354B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		EDE5B6652C6FB8BF00B5354B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EDE5B6682C6FB8BF00B5354B /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		EDE5B66E2C6FB8BF00B5354B /* ElectricityMeterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ElectricityMeterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EDE5B6722C6FB8BF00B5354B /* ElectricityMeterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterTests.swift; sourceTree = "<group>"; };
+		EDE5B6782C6FB8BF00B5354B /* ElectricityMeterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ElectricityMeterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EDE5B67C2C6FB8BF00B5354B /* ElectricityMeterUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterUITests.swift; sourceTree = "<group>"; };
+		EDE5B67E2C6FB8BF00B5354B /* ElectricityMeterUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		EDE5B68B2C6FEC6600B5354B /* ContentViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewViewModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EDE5B65B2C6FB8BD00B5354B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDE5B66B2C6FB8BF00B5354B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDE5B6752C6FB8BF00B5354B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		EDE5B6552C6FB8BD00B5354B = {
+			isa = PBXGroup;
+			children = (
+				EDE5B6602C6FB8BD00B5354B /* ElectricityMeter */,
+				EDE5B6712C6FB8BF00B5354B /* ElectricityMeterTests */,
+				EDE5B67B2C6FB8BF00B5354B /* ElectricityMeterUITests */,
+				EDE5B65F2C6FB8BD00B5354B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EDE5B65F2C6FB8BD00B5354B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EDE5B65E2C6FB8BD00B5354B /* ElectricityMeter.app */,
+				EDE5B66E2C6FB8BF00B5354B /* ElectricityMeterTests.xctest */,
+				EDE5B6782C6FB8BF00B5354B /* ElectricityMeterUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EDE5B6602C6FB8BD00B5354B /* ElectricityMeter */ = {
+			isa = PBXGroup;
+			children = (
+				EDE5B6612C6FB8BD00B5354B /* ElectricityMeterApp.swift */,
+				EDE5B6632C6FB8BD00B5354B /* ContentView.swift */,
+				EDE5B68B2C6FEC6600B5354B /* ContentViewViewModel.swift */,
+				EDE5B6652C6FB8BF00B5354B /* Assets.xcassets */,
+				EDE5B6672C6FB8BF00B5354B /* Preview Content */,
+			);
+			path = ElectricityMeter;
+			sourceTree = "<group>";
+		};
+		EDE5B6672C6FB8BF00B5354B /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				EDE5B6682C6FB8BF00B5354B /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		EDE5B6712C6FB8BF00B5354B /* ElectricityMeterTests */ = {
+			isa = PBXGroup;
+			children = (
+				EDE5B6722C6FB8BF00B5354B /* ElectricityMeterTests.swift */,
+			);
+			path = ElectricityMeterTests;
+			sourceTree = "<group>";
+		};
+		EDE5B67B2C6FB8BF00B5354B /* ElectricityMeterUITests */ = {
+			isa = PBXGroup;
+			children = (
+				EDE5B67C2C6FB8BF00B5354B /* ElectricityMeterUITests.swift */,
+				EDE5B67E2C6FB8BF00B5354B /* ElectricityMeterUITestsLaunchTests.swift */,
+			);
+			path = ElectricityMeterUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EDE5B65D2C6FB8BD00B5354B /* ElectricityMeter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EDE5B6822C6FB8BF00B5354B /* Build configuration list for PBXNativeTarget "ElectricityMeter" */;
+			buildPhases = (
+				EDE5B65A2C6FB8BD00B5354B /* Sources */,
+				EDE5B65B2C6FB8BD00B5354B /* Frameworks */,
+				EDE5B65C2C6FB8BD00B5354B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ElectricityMeter;
+			productName = ElectricityMeter;
+			productReference = EDE5B65E2C6FB8BD00B5354B /* ElectricityMeter.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EDE5B66D2C6FB8BF00B5354B /* ElectricityMeterTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EDE5B6852C6FB8BF00B5354B /* Build configuration list for PBXNativeTarget "ElectricityMeterTests" */;
+			buildPhases = (
+				EDE5B66A2C6FB8BF00B5354B /* Sources */,
+				EDE5B66B2C6FB8BF00B5354B /* Frameworks */,
+				EDE5B66C2C6FB8BF00B5354B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EDE5B6702C6FB8BF00B5354B /* PBXTargetDependency */,
+			);
+			name = ElectricityMeterTests;
+			productName = ElectricityMeterTests;
+			productReference = EDE5B66E2C6FB8BF00B5354B /* ElectricityMeterTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		EDE5B6772C6FB8BF00B5354B /* ElectricityMeterUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EDE5B6882C6FB8BF00B5354B /* Build configuration list for PBXNativeTarget "ElectricityMeterUITests" */;
+			buildPhases = (
+				EDE5B6742C6FB8BF00B5354B /* Sources */,
+				EDE5B6752C6FB8BF00B5354B /* Frameworks */,
+				EDE5B6762C6FB8BF00B5354B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EDE5B67A2C6FB8BF00B5354B /* PBXTargetDependency */,
+			);
+			name = ElectricityMeterUITests;
+			productName = ElectricityMeterUITests;
+			productReference = EDE5B6782C6FB8BF00B5354B /* ElectricityMeterUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EDE5B6562C6FB8BD00B5354B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					EDE5B65D2C6FB8BD00B5354B = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					EDE5B66D2C6FB8BF00B5354B = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = EDE5B65D2C6FB8BD00B5354B;
+					};
+					EDE5B6772C6FB8BF00B5354B = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = EDE5B65D2C6FB8BD00B5354B;
+					};
+				};
+			};
+			buildConfigurationList = EDE5B6592C6FB8BD00B5354B /* Build configuration list for PBXProject "ElectricityMeter" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = EDE5B6552C6FB8BD00B5354B;
+			productRefGroup = EDE5B65F2C6FB8BD00B5354B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EDE5B65D2C6FB8BD00B5354B /* ElectricityMeter */,
+				EDE5B66D2C6FB8BF00B5354B /* ElectricityMeterTests */,
+				EDE5B6772C6FB8BF00B5354B /* ElectricityMeterUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EDE5B65C2C6FB8BD00B5354B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDE5B6692C6FB8BF00B5354B /* Preview Assets.xcassets in Resources */,
+				EDE5B6662C6FB8BF00B5354B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDE5B66C2C6FB8BF00B5354B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDE5B6762C6FB8BF00B5354B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EDE5B65A2C6FB8BD00B5354B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDE5B6642C6FB8BD00B5354B /* ContentView.swift in Sources */,
+				EDE5B6622C6FB8BD00B5354B /* ElectricityMeterApp.swift in Sources */,
+				EDE5B68C2C6FEC6600B5354B /* ContentViewViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDE5B66A2C6FB8BF00B5354B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDE5B6732C6FB8BF00B5354B /* ElectricityMeterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDE5B6742C6FB8BF00B5354B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDE5B67F2C6FB8BF00B5354B /* ElectricityMeterUITestsLaunchTests.swift in Sources */,
+				EDE5B67D2C6FB8BF00B5354B /* ElectricityMeterUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EDE5B6702C6FB8BF00B5354B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EDE5B65D2C6FB8BD00B5354B /* ElectricityMeter */;
+			targetProxy = EDE5B66F2C6FB8BF00B5354B /* PBXContainerItemProxy */;
+		};
+		EDE5B67A2C6FB8BF00B5354B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EDE5B65D2C6FB8BD00B5354B /* ElectricityMeter */;
+			targetProxy = EDE5B6792C6FB8BF00B5354B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EDE5B6802C6FB8BF00B5354B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		EDE5B6812C6FB8BF00B5354B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EDE5B6832C6FB8BF00B5354B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"ElectricityMeter/Preview Content\"";
+				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = DevAshwaq.ElectricityMeter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EDE5B6842C6FB8BF00B5354B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"ElectricityMeter/Preview Content\"";
+				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = DevAshwaq.ElectricityMeter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EDE5B6862C6FB8BF00B5354B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = DevAshwaq.ElectricityMeterTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ElectricityMeter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ElectricityMeter";
+			};
+			name = Debug;
+		};
+		EDE5B6872C6FB8BF00B5354B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = DevAshwaq.ElectricityMeterTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ElectricityMeter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ElectricityMeter";
+			};
+			name = Release;
+		};
+		EDE5B6892C6FB8BF00B5354B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = DevAshwaq.ElectricityMeterUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ElectricityMeter;
+			};
+			name = Debug;
+		};
+		EDE5B68A2C6FB8BF00B5354B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = DevAshwaq.ElectricityMeterUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ElectricityMeter;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EDE5B6592C6FB8BD00B5354B /* Build configuration list for PBXProject "ElectricityMeter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDE5B6802C6FB8BF00B5354B /* Debug */,
+				EDE5B6812C6FB8BF00B5354B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EDE5B6822C6FB8BF00B5354B /* Build configuration list for PBXNativeTarget "ElectricityMeter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDE5B6832C6FB8BF00B5354B /* Debug */,
+				EDE5B6842C6FB8BF00B5354B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EDE5B6852C6FB8BF00B5354B /* Build configuration list for PBXNativeTarget "ElectricityMeterTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDE5B6862C6FB8BF00B5354B /* Debug */,
+				EDE5B6872C6FB8BF00B5354B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EDE5B6882C6FB8BF00B5354B /* Build configuration list for PBXNativeTarget "ElectricityMeterUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDE5B6892C6FB8BF00B5354B /* Debug */,
+				EDE5B68A2C6FB8BF00B5354B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EDE5B6562C6FB8BD00B5354B /* Project object */;
+}
