@@ -46,14 +46,14 @@ struct ContentView: View {
             TextField("", value: $theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment,
                       format: .number)
             .padding(.leading, 160)
+            .keyboardType(.decimalPad)
             
             Text("القراءة السابقة لعداد الشقة الاولى")
             TextField("", value: $theـPreviousـReading_Of_The_Meter_In_The_First_Apartment, format: .number)
                 .padding(.leading, 160)
-            
-            
+                .keyboardType(.decimalPad)
+
             VStack(alignment: .trailing) {
-                
                 HStack {
                     if let errorMessage = errorMessage {
                         Text("\(errorMessage)")
