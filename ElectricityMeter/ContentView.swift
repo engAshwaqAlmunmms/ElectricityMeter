@@ -7,33 +7,62 @@
 
 import SwiftUI
 
+enum ElectricityMeterError: String, Error {
+    case currentReadingEqualZero
+    case previousReadingEqualZero
+    case previousReadingGraterThanCurrentReading
+}
+
+extension ElectricityMeterError: LocalizedError {
+    
+    var errorDescription: String? {
+        switch self {
+        case .currentReadingEqualZero:
+            return "يجب ان يكون الرقم اكبر من الصفر في القراءة الحالية"
+        case .previousReadingEqualZero:
+            return "يجب ان يكون الرقم اكبر من الصفر في القراءة السابقة"
+        case .previousReadingGraterThanCurrentReading:
+            return "يجب ان تكون القراءة الحالية اكبر من القراءة السابقة"
+        }
+    }
+}
+
 struct ContentView: View {
     
     @State var theـPreviousـReading_Of_The_Meter_In_The_First_Apartment: Double = 0.0
     @State var theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment: Double = 0.0
     @State var consumption_Amount_For_Main_Meter: Double = 0.0
+    @State var consumption_Amount_For_Main_Meter_String: String?
+    
     @State var cost: Double = 0.0
     @State var costWithTax: Double = 0.0
     @State var total: Double = 0.0
+    @State private var errorMessage: String?
     
     var body: some View {
         VStack(alignment: .center) {
-            
-            Text("القراءة السابقة لعداد الشقة الاولى")
-            TextField("", value: $theـPreviousـReading_Of_The_Meter_In_The_First_Apartment, format: .number)
-                .padding(.leading, 160)
             
             Text("القراءة الحالية لعداد الشقة الاولى")
             TextField("", value: $theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment,
                       format: .number)
             .padding(.leading, 160)
             
+            Text("القراءة السابقة لعداد الشقة الاولى")
+            TextField("", value: $theـPreviousـReading_Of_The_Meter_In_The_First_Apartment, format: .number)
+                .padding(.leading, 160)
+            
+            
             VStack(alignment: .trailing) {
                 
                 HStack {
-                    Text(getTheAmountOfConsumption())
+                    if let errorMessage = errorMessage {
+                        Text("\(errorMessage)")
+                            .foregroundColor(.red)
+                    } else if let consumptionAmount = consumption_Amount_For_Main_Meter_String {
+                        Text("\(consumptionAmount)")
+                    }
                     Button("عرض كمية الاستهلاك للعداد الاضافي") {
-                        _ = getTheAmountOfConsumption()
+                        handleConsumption()
                     }
                 }
                 HStack {
@@ -64,9 +93,37 @@ struct ContentView: View {
 
 extension ContentView {
     
-    func getTheAmountOfConsumption() -> String {
-        consumption_Amount_For_Main_Meter = theـPreviousـReading_Of_The_Meter_In_The_First_Apartment - theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment
-        return String(consumption_Amount_For_Main_Meter)
+    private func handleConsumption() {
+        let result = getTheAmountOfConsumption()
+        
+        switch result {
+        case .success(let amount):
+            consumption_Amount_For_Main_Meter_String = amount
+            errorMessage = nil
+        case .failure(let error):
+            consumption_Amount_For_Main_Meter_String = ""
+            errorMessage = error.localizedDescription
+        }
+    }
+    
+    func getTheAmountOfConsumption() -> Result<String, ElectricityMeterError> {
+        
+        guard theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment != 0 else {
+            return .failure(.currentReadingEqualZero)
+        }
+        
+        guard theـPreviousـReading_Of_The_Meter_In_The_First_Apartment != 0 else {
+            return .failure(.previousReadingEqualZero)
+        }
+        
+        guard theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment > theـPreviousـReading_Of_The_Meter_In_The_First_Apartment else {
+            return .failure(.previousReadingGraterThanCurrentReading)
+        }
+        
+        consumption_Amount_For_Main_Meter = theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment - theـPreviousـReading_Of_The_Meter_In_The_First_Apartment
+        
+        let consumptionString = String(consumption_Amount_For_Main_Meter)
+        return .success(consumptionString)
     }
     
     func getCost() -> String {
@@ -86,7 +143,7 @@ extension ContentView {
     
 }
 
-#Preview {
-    ContentView()
-}
+//#Preview {
+//    ContentView()
+//}
 
