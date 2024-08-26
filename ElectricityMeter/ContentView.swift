@@ -45,7 +45,6 @@ struct ContentView: View {
             Text("القراءة الحالية لعداد الشقة الاولى")
             TextField("", value: $theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment,
                       format: .number)
-            .padding(.leading, 160)
             .keyboardType(.decimalPad)
             .textFieldStyle(.roundedBorder)
             .focused($keyboardIsDismiss)
