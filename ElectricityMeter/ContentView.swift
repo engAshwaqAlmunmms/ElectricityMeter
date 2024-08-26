@@ -129,22 +129,38 @@ extension ContentView {
         
         consumption_Amount_For_Main_Meter = theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment - theـPreviousـReading_Of_The_Meter_In_The_First_Apartment
         let consumptionString = String(consumption_Amount_For_Main_Meter)
+        let consumptionString = String(format: "%.2f", consumption_Amount_For_Main_Meter)
         return .success(consumptionString)
     }
     
     func getCost() -> String {
         cost = consumption_Amount_For_Main_Meter * 0.18
+        return doubleForrmat(doubleValue: cost)
     }
     
     func getCostWithTax() -> String {
         costWithTax = cost * 8.5
+        return doubleForrmat(doubleValue: costWithTax)
     }
     
     func getTotal() -> String {
         total = costWithTax * 0.15
+        return doubleForrmat(doubleValue: total)
     }
     
     func doubleForrmat(doubleValue: Double) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.minimumFractionDigits = 2
+        formatter.maximumFractionDigits = 2
+        let number = NSNumber(value: doubleValue)
+        
+        if let formattedString = formatter.string(from: number) {
+            return formattedString
+        } else {
+            return ""
+        }
+    }
 }
 
 //#Preview {
