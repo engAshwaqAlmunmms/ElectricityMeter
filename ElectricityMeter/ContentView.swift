@@ -128,7 +128,6 @@ extension ContentView {
         }
         
         consumption_Amount_For_Main_Meter = theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment - theـPreviousـReading_Of_The_Meter_In_The_First_Apartment
-        let consumptionString = String(consumption_Amount_For_Main_Meter)
         let consumptionString = String(format: "%.2f", consumption_Amount_For_Main_Meter)
         return .success(consumptionString)
     }
