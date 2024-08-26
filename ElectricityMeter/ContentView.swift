@@ -60,12 +60,6 @@ struct ContentView: View {
             TextField("write..", value: $theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment,
                       format: .number)
             .keyboardType(.decimalPad)
-
-//            Button("القراءة الحالية لعداد الشقة الثانية ") {
-//                theـCurrent_Reading_Of_The_Meter_In_The_Second_Apartment_Text = get_theـCurrent_Reading_Of_The_Meter_In_The_Second_Apartment()
-//            }
-//            Text(theـCurrent_Reading_Of_The_Meter_In_The_Second_Apartment_Text)
-
             Text("كمية الاستهلاك للعداد الرئيسي")
             TextField("write..", value: $consumption_Amount_For_Main_Meter,
                       format: .number)
