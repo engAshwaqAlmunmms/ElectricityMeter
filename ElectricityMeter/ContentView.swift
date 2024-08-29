@@ -67,7 +67,7 @@ struct ContentView: View {
                         Text("\(errorMessage)")
                             .foregroundColor(.red)
                     } else if let consumptionAmount = consumption_Amount_For_Main_Meter_String {
-                        Text("\(consumptionAmount)")
+                        Text("\(consumptionAmount) وحدة")
                     }
                     Button("عرض كمية الاستهلاك للعداد الاضافي") {
                         handleConsumption()
@@ -84,6 +84,7 @@ struct ContentView: View {
                 HStack {
                     Text(getCostWithTax())
                     Button("عرض قيمة التكلفة مع الرسوم") {
+                    Text("\(getCostWithTax()) ريال ")
                         _ = getCostWithTax()
                         keyboardIsDismiss = false
                     }
@@ -91,6 +92,8 @@ struct ContentView: View {
                 
                 HStack {
                     Text(getTotal())
+                    Text("\(getTax()) ريال ")
+                    Text("\(getTotal()) ريال ")
                     Button("الاجمالي") {
                         _ = getTotal()
                         keyboardIsDismiss = false
