@@ -76,6 +76,18 @@ struct ContentView: View {
                         .fixedSize(horizontal: true, vertical: false)
                     
                 }
+                
+                Text("الشريحة")
+                Picker("Select a Fetcher", selection: $electricityChip) {
+                    ForEach(electricityChips, id: \.self) { chip in
+                        Text("\(doubleForrmat(doubleValue: chip))")
+                            .onChange(of: chip) { newValue in
+                                electricityChip = newValue
+                            }
+                    }
+                }.pickerStyle(WheelPickerStyle())
+                    .foregroundColor(.blue)
+                
                 HStack {
                     Text("\(getCost()) ريال ")
                     Button("عرض قيمة التكلفة") {
