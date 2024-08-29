@@ -167,6 +167,17 @@ extension ContentView {
             return ""
         }
     }
+    
+    func clearData() {
+        theـPreviousـReading_Of_The_Meter_In_The_First_Apartment = 0.0
+        theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment = 0.0
+        consumption_Amount_For_Main_Meter = 0.0
+        consumption_Amount_For_Main_Meter_String = nil
+        cost = 0.0
+        costWithTax = 0.0
+        tax = 0.0
+        total = 0.0
+    }
 }
 
 struct RoundedButton : ButtonStyle {
