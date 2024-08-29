@@ -91,6 +91,8 @@ struct ContentView: View {
                         _ = getCostWithTax()
                         keyboardIsDismiss = false
                     }
+                    }.fixedSize(horizontal: true, vertical: false)
+                    
                 }
                 
                 HStack {
