@@ -94,14 +94,18 @@ struct ContentView: View {
                 }
                 
                 HStack {
-                    Text(getTotal())
                     Text("\(getTax()) ريال ")
+                    Button("الضريبة") {
+                        _ = getTax()
+                        keyboardIsDismiss = false
                     }.disabled(costWithTax == 0.0)
+                }
+                
+                HStack {
                     Text("\(getTotal()) ريال ")
                     Button("الاجمالي") {
                         _ = getTotal()
                         keyboardIsDismiss = false
-                    }
                     }.disabled(tax == 0.0)
                 }
             }.padding()
