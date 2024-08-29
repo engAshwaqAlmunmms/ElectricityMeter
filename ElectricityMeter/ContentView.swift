@@ -86,7 +86,6 @@ struct ContentView: View {
                             }
                     }
                 }.pickerStyle(WheelPickerStyle())
-                    .foregroundColor(.blue)
                 
                 HStack {
                     Text("\(getCost()) ريال ")
