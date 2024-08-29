@@ -85,12 +85,11 @@ struct ContentView: View {
                 }
                 
                 HStack {
-                    Text(getCostWithTax())
-                    Button("عرض قيمة التكلفة مع الرسوم") {
                     Text("\(getCostWithTax()) ريال ")
+                        .fixedSize(horizontal: true, vertical: false)
+                    Button("عرض قيمة التكلفة مع رسوم تكلفة العداد") {
                         _ = getCostWithTax()
                         keyboardIsDismiss = false
-                    }
                     }.fixedSize(horizontal: true, vertical: false)
                     
                 }
