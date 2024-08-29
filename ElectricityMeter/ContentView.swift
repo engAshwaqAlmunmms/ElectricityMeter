@@ -155,8 +155,8 @@ extension ContentView {
     }
     
     func getTotal() -> String {
-        total = costWithTax * 0.15
-        return doubleForrmat(doubleValue: total)
+        total = tax + costWithTax
+        return String(total)
     }
     
     func doubleForrmat(doubleValue: Double) -> String {
