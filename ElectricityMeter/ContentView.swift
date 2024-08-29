@@ -150,7 +150,7 @@ extension ContentView {
     }
     
     func getCostWithTax() -> String {
-        costWithTax = cost * 8.5
+        costWithTax = cost + cutterCapacity
         return doubleForrmat(doubleValue: costWithTax)
     }
     
