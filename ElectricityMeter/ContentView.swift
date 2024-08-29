@@ -32,13 +32,19 @@ struct ContentView: View {
     @State var theـPreviousـReading_Of_The_Meter_In_The_First_Apartment: Double = 0.0
     @State var theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment: Double = 0.0
     @State var consumption_Amount_For_Main_Meter: Double = 0.0
-    @State var consumption_Amount_For_Main_Meter_String: String?
+    @State var consumption_Amount_For_Main_Meter_String: String? = "0.0"
     @State var cost: Double = 0.0
     @State var costWithTax: Double = 0.0
+    @State var tax: Double = 0.0
     @State var total: Double = 0.0
     @State private var errorMessage: String?
     @FocusState private var keyboardIsDismiss: Bool
-
+    @State var electricityChip: Double = 0.18
+    @State var electricityChips: [Double] = [0.18, 0.30]
+    @State var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
+    @State var cutterCapacity: Double = 15.0
+    @State private var cutterCapacityIsSelected : Bool = false
+    
     var body: some View {
         VStack(alignment: .center) {
             
@@ -48,13 +54,13 @@ struct ContentView: View {
             .keyboardType(.decimalPad)
             .textFieldStyle(.roundedBorder)
             .focused($keyboardIsDismiss)
-
+            
             Text("القراءة السابقة لعداد الشقة الاولى")
             TextField("", value: $theـPreviousـReading_Of_The_Meter_In_The_First_Apartment, format: .number)
                 .keyboardType(.decimalPad)
                 .textFieldStyle(.roundedBorder)
                 .focused($keyboardIsDismiss)
-
+            
             VStack(alignment: .trailing) {
                 HStack {
                     if let errorMessage = errorMessage {
@@ -66,7 +72,6 @@ struct ContentView: View {
                     Button("عرض كمية الاستهلاك للعداد الاضافي") {
                         handleConsumption()
                         keyboardIsDismiss = false
-                    }
                 }
                 HStack {
                     Text(getCost())
