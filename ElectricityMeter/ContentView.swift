@@ -72,6 +72,9 @@ struct ContentView: View {
                     Button("عرض كمية الاستهلاك للعداد الاضافي") {
                         handleConsumption()
                         keyboardIsDismiss = false
+                    }.disabled(theـPreviousـReading_Of_The_Meter_In_The_First_Apartment == 0.0 && theـCurrent_Reading_Of_The_Meter_In_The_First_Apartment == 0.0)
+                        .fixedSize(horizontal: true, vertical: false)
+                    
                 }
                 HStack {
                     Text(getCost())
@@ -93,11 +96,13 @@ struct ContentView: View {
                 HStack {
                     Text(getTotal())
                     Text("\(getTax()) ريال ")
+                    }.disabled(costWithTax == 0.0)
                     Text("\(getTotal()) ريال ")
                     Button("الاجمالي") {
                         _ = getTotal()
                         keyboardIsDismiss = false
                     }
+                    }.disabled(tax == 0.0)
                 }
             }.padding()
         }
