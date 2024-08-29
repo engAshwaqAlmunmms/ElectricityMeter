@@ -169,9 +169,6 @@ extension ContentView {
     }
 }
 
-//#Preview {
-//    ContentView()
-//}
 struct RoundedButton : ButtonStyle {
     @State private var isSelected : Bool = true
     
@@ -193,4 +190,7 @@ struct RoundedButton : ButtonStyle {
 }
 
 
+#Preview {
+    ContentView()
+}
 
