@@ -84,6 +84,18 @@ struct ContentView: View {
                     }
                 }
                 
+                Text("سعة القاطع")
+                HStack {
+                    Picker("", selection: $cutterCapacity) {
+                        ForEach(cutterCapacities, id: \.self) { capacity in
+                            Text("\(doubleForrmat(doubleValue: capacity))")
+                                .onChange(of: capacity) { newValue in
+                                    cutterCapacity = newValue
+                                }
+                        }
+                    }.pickerStyle(WheelPickerStyle())
+                }
+                
                 HStack {
                     Text("\(getCostWithTax()) ريال ")
                         .fixedSize(horizontal: true, vertical: false)
