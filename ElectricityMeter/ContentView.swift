@@ -145,7 +145,7 @@ extension ContentView {
     }
     
     func getCost() -> String {
-        cost = consumption_Amount_For_Main_Meter * 0.18
+        cost = consumption_Amount_For_Main_Meter * electricityChip
         return doubleForrmat(doubleValue: cost)
     }
     
