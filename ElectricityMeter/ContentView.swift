@@ -164,4 +164,25 @@ extension ContentView {
 //#Preview {
 //    ContentView()
 //}
+struct RoundedButton : ButtonStyle {
+    @State private var isSelected : Bool = true
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .frame(width: 50, height: 50)
+            .background(Color(red: 255/255, green: 255/255, blue: 255/255))
+            .foregroundStyle(self.isSelected ? Color.orange : Color.black)
+            .clipShape(RoundedRectangle(cornerRadius: 10.0))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(self.isSelected ? .orange : .black, lineWidth: 2))
+            .onChange(of: configuration.isPressed) {
+                if $0 {
+                    isSelected.toggle()
+                }
+            }
+    }
+}
+
+
 
