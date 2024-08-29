@@ -77,7 +77,7 @@ struct ContentView: View {
                     
                 }
                 HStack {
-                    Text(getCost())
+                    Text("\(getCost()) ريال ")
                     Button("عرض قيمة التكلفة") {
                         _ = getCost()
                         keyboardIsDismiss = false
