@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		EDB590FB2C94FC3300CE9460 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB590FA2C94FC3300CE9460 /* ViewModel.swift */; };
 		EDB590FD2C94FCEE00CE9460 /* ReadingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB590FC2C94FCEE00CE9460 /* ReadingsModel.swift */; };
+		EDCBBA8A2C9E017C006A6DEF /* ImageSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDCBBA892C9E017C006A6DEF /* ImageSaver.swift */; };
 		EDE5B6622C6FB8BD00B5354B /* ElectricityMeterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B6612C6FB8BD00B5354B /* ElectricityMeterApp.swift */; };
 		EDE5B6642C6FB8BD00B5354B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE5B6632C6FB8BD00B5354B /* ContentView.swift */; };
 		EDE5B6662C6FB8BF00B5354B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EDE5B6652C6FB8BF00B5354B /* Assets.xcassets */; };
@@ -38,6 +39,8 @@
 /* Begin PBXFileReference section */
 		EDB590FA2C94FC3300CE9460 /* ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		EDB590FC2C94FCEE00CE9460 /* ReadingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingsModel.swift; sourceTree = "<group>"; };
+		EDCBBA892C9E017C006A6DEF /* ImageSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSaver.swift; sourceTree = "<group>"; };
+		EDCBBA8B2C9E023B006A6DEF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EDE5B65E2C6FB8BD00B5354B /* ElectricityMeter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ElectricityMeter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EDE5B6612C6FB8BD00B5354B /* ElectricityMeterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterApp.swift; sourceTree = "<group>"; };
 		EDE5B6632C6FB8BD00B5354B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -98,12 +101,14 @@
 		EDE5B6602C6FB8BD00B5354B /* ElectricityMeter */ = {
 			isa = PBXGroup;
 			children = (
+				EDCBBA8B2C9E023B006A6DEF /* Info.plist */,
 				EDE5B6612C6FB8BD00B5354B /* ElectricityMeterApp.swift */,
 				EDE5B6632C6FB8BD00B5354B /* ContentView.swift */,
 				EDB590FA2C94FC3300CE9460 /* ViewModel.swift */,
 				EDE5B6652C6FB8BF00B5354B /* Assets.xcassets */,
 				EDE5B6672C6FB8BF00B5354B /* Preview Content */,
 				EDB590FC2C94FCEE00CE9460 /* ReadingsModel.swift */,
+				EDCBBA892C9E017C006A6DEF /* ImageSaver.swift */,
 			);
 			path = ElectricityMeter;
 			sourceTree = "<group>";
@@ -265,6 +270,7 @@
 			files = (
 				EDB590FD2C94FCEE00CE9460 /* ReadingsModel.swift in Sources */,
 				EDE5B6642C6FB8BD00B5354B /* ContentView.swift in Sources */,
+				EDCBBA8A2C9E017C006A6DEF /* ImageSaver.swift in Sources */,
 				EDE5B6622C6FB8BD00B5354B /* ElectricityMeterApp.swift in Sources */,
 				EDB590FB2C94FC3300CE9460 /* ViewModel.swift in Sources */,
 			);
@@ -433,6 +439,8 @@
 				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ElectricityMeter/Info.plist;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to your photo library to save screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -462,6 +470,8 @@
 				DEVELOPMENT_TEAM = NLK4JMAZ2Y;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ElectricityMeter/Info.plist;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to your photo library to save screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
