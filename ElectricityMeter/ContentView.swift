@@ -13,22 +13,30 @@ struct ContentView: View {
     @StateObject private var viewModel = ViewModel()
     private var electricityChips: [Double] = [0.18, 0.30]
     private var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
-    @State private var cutterCapacity: Double = 15.0
-    @State private var electricityChip: Double = 0.18
     @State private var image: UIImage?
     
     var body: some View {
         
         VStack {
-            Image(systemName: "square.and.arrow.up.circle")
-                .resizable()
-                .symbolEffect(.pulse, value: 0)
-                .frame(width: 25, height: 25)
-                .padding(.trailing, 350)
-                .foregroundColor(.brown)
-                .onTapGesture {
-                    takeScreenshot()
-                }
+            HStack {
+                Image(systemName: "plus.circle")
+                    .resizable()
+                    .symbolEffect(.pulse, value: 0)
+                    .frame(width: 25, height: 25)
+                    .foregroundColor(.brown)
+                    .onTapGesture {
+                        viewModel.clearField()
+                    }
+                Image(systemName: "square.and.arrow.up.circle")
+                    .resizable()
+                    .symbolEffect(.pulse, value: 0)
+                    .frame(width: 25, height: 25)
+                    .foregroundColor(.brown)
+                    .onTapGesture {
+                        takeScreenshot()
+                    }
+            }.padding(.trailing, 350)
+            
             VStack(alignment: .center) {
                 Text("القراءة الحالية لعداد الشقة الاولى")
                     .padding(.leading, 180)
@@ -53,7 +61,9 @@ struct ContentView: View {
             HStack {
                 if let errorMessage = viewModel.errorMessage {
                     Text("\(errorMessage)")
+                        .fixedSize(horizontal: true, vertical: false)
                         .foregroundColor(.red)
+                        .padding(.leading, 50)
                 } else if let consumptionAmount = viewModel.consumption_Amount_For_Main_Meter_String {
                     Text("\(consumptionAmount)")
                     Text("وحدة")
@@ -63,13 +73,13 @@ struct ContentView: View {
                 .padding()
             
             HStack {
-                Picker("", selection: $electricityChip) {
+                Picker("", selection: $viewModel.electricityChip) {
                     ForEach(electricityChips, id: \.self) { chip in
                         Text("\(viewModel.doubleForrmat(doubleValue: chip))")
                             .tag(chip)
                     }
                 }.pickerStyle(WheelPickerStyle())
-                    .onChange(of: electricityChip) { oldValue, newValue in
+                    .onChange(of: viewModel.electricityChip) { oldValue, newValue in
                         viewModel.selectedElectricityChip = newValue
                         viewModel.handleConsumption()
                         keyboardIsDismiss = false
@@ -87,13 +97,13 @@ struct ContentView: View {
                 .padding()
             
             HStack {
-                Picker("", selection: $cutterCapacity) {
+                Picker("", selection: $viewModel.cutterCapacity) {
                     ForEach(cutterCapacities, id: \.self) { capacity in
                         Text("\(viewModel.doubleForrmat(doubleValue: capacity))")
                             .tag(capacity)
                     }
                 }.pickerStyle(WheelPickerStyle())
-                    .onChange(of: cutterCapacity) { oldValue, newValue in
+                    .onChange(of: viewModel.cutterCapacity) { oldValue, newValue in
                         viewModel.selectedCutterCapacity = newValue
                         viewModel.handleConsumption()
                     }

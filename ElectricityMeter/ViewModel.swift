@@ -39,9 +39,25 @@ class ViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var selectedElectricityChip: Double = 0.18
     @Published var selectedCutterCapacity: Double = 15.0
+    @Published var cutterCapacity: Double = 15.0
+    @Published var electricityChip: Double = 0.18
+    
     var formattedCost: String {
             return doubleForrmat(doubleValue: cost)
         }
+    
+    func clearField() {
+        consumption_Amount_For_Main_Meter_String = ""
+        total = 0
+        tax = 0
+        costWithTax = 0
+        cost = 0
+        electricityChip = 0.18
+        cutterCapacity = 15.0
+        readingsForMeters.currentReading = 0
+        readingsForMeters.previousReading = 0
+    }
+    
     func handleConsumption() {
         let result = getTheAmountOfConsumption()
         
