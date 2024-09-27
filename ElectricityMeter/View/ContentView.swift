@@ -13,17 +13,19 @@ struct ContentView: View {
     @StateObject private var viewModel = ViewModel()
     private var electricityChips: [Double] = [0.18, 0.30]
     private var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
-    @State private var image: UIImage?
+    @State var screenshotImage: UIImage?
+    @State private var isSheetPresented = false
     
     var body: some View {
-        
         VStack {
+            Text("حساب تكلفة العداد")
+                .bold()
+                .padding(.leading, 260)
             HStack {
                 Image(systemName: "plus.circle")
                     .resizable()
                     .symbolEffect(.pulse, value: 0)
                     .frame(width: 25, height: 25)
-                    .foregroundColor(.brown)
                     .onTapGesture {
                         viewModel.clearField()
                     }
@@ -31,46 +33,36 @@ struct ContentView: View {
                     .resizable()
                     .symbolEffect(.pulse, value: 0)
                     .frame(width: 25, height: 25)
-                    .foregroundColor(.brown)
                     .onTapGesture {
-                        takeScreenshot()
+                        screenshotImage = takeScreenshot()
+                        isSheetPresented = true
                     }
-            }.padding(.trailing, 350)
-            
+            }
+            .padding(.leading, 330)
+            .sheet(isPresented: $isSheetPresented) {
+                ShareSheet(items: [screenshotImage])
+            }
+        }
+        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 100, maxHeight: .infinity)
+        .padding(.top, 30)
+        .background(Color.fromRGB(red: 255, green: 165, blue: 73))
+        
+        VStack {
             VStack(alignment: .center) {
                 Text("القراءة الحالية لعداد الشقة الاولى")
                     .padding(.leading, 180)
-                    .foregroundColor(.brown)
-
                 TextField("", value: $viewModel.readingsForMeters.currentReading,
                           format: .number)
-                .keyboardType(.decimalPad)
                 .textFieldStyle(.roundedBorder)
                 .focused($keyboardIsDismiss)
                 Text("القراءة السابقة لعداد الشقة الاولى")
                     .padding(.leading, 170)
-                    .foregroundColor(.brown)
                 TextField("", value: $viewModel.readingsForMeters.previousReading, format: .number)
-                    .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)
                     .focused($keyboardIsDismiss)
             }.onChange(of: viewModel.readingsForMeters) { oldValue, newValue in
                 viewModel.handleConsumption()
             }
-            
-            HStack {
-                if let errorMessage = viewModel.errorMessage {
-                    Text("\(errorMessage)")
-                        .fixedSize(horizontal: true, vertical: false)
-                        .foregroundColor(.red)
-                        .padding(.leading, 50)
-                } else if let consumptionAmount = viewModel.consumption_Amount_For_Main_Meter_String {
-                    Text("\(consumptionAmount)")
-                    Text("وحدة")
-                        .foregroundColor(.brown)
-                }
-            }.padding(.leading, 290)
-                .padding()
             
             HStack {
                 Picker("", selection: $viewModel.electricityChip) {
@@ -85,16 +77,7 @@ struct ContentView: View {
                         keyboardIsDismiss = false
                     }
                 Text("الشريحة")
-                    .foregroundColor(.brown)
             }.frame(height: 100)
-            
-            HStack {
-                Text("\(viewModel.formattedCost) ريال ")
-                Text("عرض قيمة التكلفة")
-                    .fixedSize(horizontal: true, vertical: false)
-                    .foregroundColor(.brown)
-            }.padding(.leading, 150)
-                .padding()
             
             HStack {
                 Picker("", selection: $viewModel.cutterCapacity) {
@@ -106,61 +89,74 @@ struct ContentView: View {
                     .onChange(of: viewModel.cutterCapacity) { oldValue, newValue in
                         viewModel.selectedCutterCapacity = newValue
                         viewModel.handleConsumption()
+                        keyboardIsDismiss = false
                     }
                 Text("سعة القاطع")
-                    .foregroundColor(.brown)
             }.frame(height: 100)
             
-            HStack {
-                Text("\(viewModel.costWithTax) ريال")
-                    .fixedSize(horizontal: true, vertical: false)
+            VStack {
+                Text("وحدة")
+                    .padding(.leading, 325)
+                    .padding(.top, 10)
+                    .bold()
+                Text("\(viewModel.consumption_Amount_For_Main_Meter_String ?? "")")
+                    .padding(.leading, 340)
+                Text("عرض قيمة التكلفة")
+                    .padding(.leading, 235)
+                    .bold()
+                Text("\(viewModel.formattedCost) ريال ")
+                    .padding(.leading, 300)
                 Text("قيمة التكلفة مع رسوم تكلفة العداد")
-                    .foregroundColor(.brown)
-            }.padding()
-            
-            HStack {
-                Text("\(viewModel.tax) ريال ")
+                    .bold()
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.leading, 120)
+                Text("\(viewModel.costWithTax) ريال")
+                    .padding(.leading, 250)
                 Text("الضريبة")
-                    .foregroundColor(.brown)
-            }.padding(.leading, 170)
-                .padding()
-            HStack {
-                Text("\(viewModel.total) ريال ")
+                    .bold()
+                    .padding(.leading, 300)
+                Text("\(viewModel.tax) ريال")
+                    .padding(.leading, 250)
                 Text("الاجمالي")
-                    .foregroundColor(.brown)
-            }.padding(.leading, 170)
-                .padding()
-            
+                    .bold()
+                    .padding(.leading, 300)
+                Text("\(viewModel.total) ريال ")
+                    .padding(.leading, 250)
+                    .padding(.bottom, 10)
+            }
+            .frame(maxWidth: .infinity)
+            .foregroundColor(.black)
+            .background(Color.fromRGB(red: 245, green: 242, blue: 237))
+            .cornerRadius(10)
         }
         .padding()
-        .padding(.bottom, 100)
+        .padding(.bottom, 50)
     }
     
-    private func takeScreenshot() {
+    private func takeScreenshot() -> UIImage {
         guard let windowScene = UIApplication.shared.connectedScenes
             .first as? UIWindowScene,
               let window = windowScene.windows.first else {
-            return
+            print("Failed to get window")
+            return UIImage()
         }
         
         let renderer = UIGraphicsImageRenderer(size: window.bounds.size)
         let image = renderer.image { context in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
-        
-        self.image = image
         saveToPhotoLibrary(image: image)
+        return image
     }
     
     func saveToPhotoLibrary(image: UIImage) {
-        let imageSaver = ImageSaver()
-        imageSaver.completionHandler = { error in
-            if let error = error {
-                print("Error saving image: \(error.localizedDescription)")
-            } else {
-                print("Image saved successfully")
-            }
-        }
-        imageSaver.save(image: image)
+        UIImageWriteToSavedPhotosAlbum(image, self, nil, nil)
     }
 }
+
+public extension Color {
+    static func fromRGB(red: Double, green: Double, blue: Double, opacity: Double = 255) -> Color {
+        Color(red: red/255, green: green/255, blue: blue/255, opacity: opacity/255)
+    }
+}
+
