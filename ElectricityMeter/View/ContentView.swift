@@ -11,136 +11,140 @@ struct ContentView: View {
     
     @FocusState private var keyboardIsDismiss: Bool
     @StateObject private var viewModel = ViewModel()
+    @State private var screenshotImage: UIImage?
+    @State private var isSheetPresented = false
     private var electricityChips: [Double] = [0.18, 0.30]
     private var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
-    @State var screenshotImage: UIImage?
-    @State private var isSheetPresented = false
-    let screenWidth = UIScreen.main.bounds.width
+    private let screenWidth = UIScreen.main.bounds.width
 
     var body: some View {
-        VStack {
-            Text("حساب تكلفة العداد")
-                .bold()
-                .padding(.leading, screenWidth - 150)
-                .fixedSize(horizontal: true, vertical: false)
-            HStack {
-                Image(systemName: "plus.circle")
-                    .resizable()
-                    .symbolEffect(.pulse, value: 0)
-                    .frame(width: 25, height: 25)
-                    .onTapGesture {
-                        viewModel.clearField()
-                    }
-                Image(systemName: "square.and.arrow.up.circle")
-                    .resizable()
-                    .symbolEffect(.pulse, value: 0)
-                    .frame(width: 25, height: 25)
-                    .onTapGesture {
-                        screenshotImage = takeScreenshot()
-                        isSheetPresented = true
-                    }
+        GeometryReader { geometry in
+            VStack {
+                Text("حساب تكلفة العداد")
+                    .bold()
+                    .padding(.leading, screenWidth - 170)
+                    .fixedSize(horizontal: true, vertical: false)
+                HStack {
+                    Image(systemName: "plus.circle")
+                        .resizable()
+                        .symbolEffect(.pulse, value: 0)
+                        .frame(width: 25, height: 25)
+                        .onTapGesture {
+                            viewModel.clearField()
+                        }
+                    Image(systemName: "square.and.arrow.up.circle")
+                        .resizable()
+                        .symbolEffect(.pulse, value: 0)
+                        .frame(width: 25, height: 25)
+                        .onTapGesture {
+                            screenshotImage = takeScreenshot()
+                            isSheetPresented = true
+                        }
+                }
+                .padding(.bottom, 20)
+                .padding(.leading, screenWidth - 100)
+                .sheet(isPresented: $isSheetPresented) {
+                    ShareSheet(items: [screenshotImage as Any])
+                }
             }
-            .padding(.leading, screenWidth - 80)
-            .sheet(isPresented: $isSheetPresented) {
-                ShareSheet(items: [screenshotImage as Any])
-            }
-        }
-        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 100, maxHeight: .infinity)
-        .padding(.top, 30)
-        .background(Color.fromRGB(red: 255, green: 165, blue: 73))
-        
-        VStack {
-            VStack(alignment: .center) {
-                Text("القراءة الحالية لعداد الشقة الاولى")
-                    .padding(.leading, screenWidth - 250)
-                    .fixedSize(horizontal: true, vertical: false)
-                TextField("", value: $viewModel.readingsForMeters.currentReading,
-                          format: .number)
-                .textFieldStyle(.roundedBorder)
-                .focused($keyboardIsDismiss)
-                Text("القراءة السابقة لعداد الشقة الاولى")
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.leading, screenWidth - 250)
-                TextField("", value: $viewModel.readingsForMeters.previousReading, format: .number)
-                    .textFieldStyle(.roundedBorder)
-                    .focused($keyboardIsDismiss)
-            }.onChange(of: viewModel.readingsForMeters) { oldValue, newValue in
-                viewModel.handleConsumption()
-            }
-            
-            HStack {
-                Picker("", selection: $viewModel.electricityChip) {
-                    ForEach(electricityChips, id: \.self) { chip in
-                        Text("\(viewModel.doubleForrmat(doubleValue: chip))")
-                            .tag(chip)
-                    }
-                }.pickerStyle(WheelPickerStyle())
-                    .onChange(of: viewModel.electricityChip) { oldValue, newValue in
-                        viewModel.selectedElectricityChip = newValue
-                        viewModel.handleConsumption()
-                        keyboardIsDismiss = false
-                    }
-                Text("الشريحة")
-                    .fixedSize(horizontal: true, vertical: false)
-            }.frame(height: 100)
-            
-            HStack {
-                Picker("", selection: $viewModel.cutterCapacity) {
-                    ForEach(cutterCapacities, id: \.self) { capacity in
-                        Text("\(viewModel.doubleForrmat(doubleValue: capacity))")
-                            .tag(capacity)
-                    }
-                }.pickerStyle(WheelPickerStyle())
-                    .onChange(of: viewModel.cutterCapacity) { oldValue, newValue in
-                        viewModel.selectedCutterCapacity = newValue
-                        viewModel.handleConsumption()
-                        keyboardIsDismiss = false
-                    }
-                Text("سعة القاطع")
-                    .fixedSize(horizontal: true, vertical: false)
-            }.frame(height: 100)
+            .frame(width: 400, height: 60)
+            .padding(.top, 40)
+            .background(Color.fromRGB(red: 255, green: 165, blue: 73))
             
             VStack {
-                Text("وحدة")
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.leading, screenWidth - 90)
-                    .padding(.top, 10)
-                    .bold()
-                Text("\(viewModel.consumption_Amount_For_Main_Meter_String ?? "")")
-                    .padding(.leading, screenWidth - 100)
-                Text("عرض قيمة التكلفة")
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.leading, screenWidth - 180)
-                    .bold()
-                Text("\(viewModel.formattedCost) ريال ")
-                    .padding(.leading, screenWidth - 130)
-                Text("قيمة التكلفة مع رسوم تكلفة العداد")
-                    .bold()
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.leading, screenWidth - 290)
-                Text("\(viewModel.formattedCostWithTax) ريال")
-                    .padding(.leading, screenWidth - 130)
-                Text("الضريبة")
-                    .bold()
-                    .padding(.leading, screenWidth - 110)
-                    .fixedSize(horizontal: true, vertical: false)
-                Text("\(viewModel.formattedTax) ريال")
-                    .padding(.leading, screenWidth - 130)
-                Text("الاجمالي")
-                    .bold()
-                    .padding(.leading, screenWidth - 110)
-                    .fixedSize(horizontal: true, vertical: false)
-                Text("\(viewModel.formattedTotal) ريال ")
-                    .padding(.leading, screenWidth - 130)
-                    .padding(.bottom, 10)
+                VStack(alignment: .center) {
+                    Text("القراءة الحالية لعداد الشقة الاولى")
+                        .padding(.leading, screenWidth - 250)
+                        .fixedSize(horizontal: true, vertical: false)
+                    TextField("", value: $viewModel.readingsForMeters.currentReading,
+                              format: .number)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($keyboardIsDismiss)
+                    Text("القراءة السابقة لعداد الشقة الاولى")
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.leading, screenWidth - 250)
+                    TextField("", value: $viewModel.readingsForMeters.previousReading, format: .number)
+                        .textFieldStyle(.roundedBorder)
+                        .focused($keyboardIsDismiss)
+                }
+                .padding(.top, 100)
+                .onChange(of: viewModel.readingsForMeters) { oldValue, newValue in
+                    viewModel.handleConsumption()
+                }
+                
+                HStack {
+                    Picker("", selection: $viewModel.electricityChip) {
+                        ForEach(electricityChips, id: \.self) { chip in
+                            Text("\(viewModel.doubleForrmat(doubleValue: chip))")
+                                .tag(chip)
+                        }
+                    }.pickerStyle(WheelPickerStyle())
+                        .onChange(of: viewModel.electricityChip) { oldValue, newValue in
+                            viewModel.selectedElectricityChip = newValue
+                            viewModel.handleConsumption()
+                            keyboardIsDismiss = false
+                        }
+                    Text("الشريحة")
+                        .fixedSize(horizontal: true, vertical: false)
+                }.frame(height: 100)
+                
+                HStack {
+                    Picker("", selection: $viewModel.cutterCapacity) {
+                        ForEach(cutterCapacities, id: \.self) { capacity in
+                            Text("\(viewModel.doubleForrmat(doubleValue: capacity))")
+                                .tag(capacity)
+                        }
+                    }.pickerStyle(WheelPickerStyle())
+                        .onChange(of: viewModel.cutterCapacity) { oldValue, newValue in
+                            viewModel.selectedCutterCapacity = newValue
+                            viewModel.handleConsumption()
+                            keyboardIsDismiss = false
+                        }
+                    Text("سعة القاطع")
+                        .fixedSize(horizontal: true, vertical: false)
+                }.frame(height: 100)
+                
+                VStack {
+                    Text("وحدة")
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.leading, screenWidth - 90)
+                        .padding(.top, 10)
+                        .bold()
+                    Text("\(viewModel.consumption_Amount_For_Main_Meter_String ?? "")")
+                        .padding(.leading, screenWidth - 100)
+                    Text("عرض قيمة التكلفة")
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.leading, screenWidth - 180)
+                        .bold()
+                    Text("\(viewModel.formattedCost) ريال ")
+                        .padding(.leading, screenWidth - 125)
+                    Text("قيمة التكلفة مع رسوم تكلفة العداد")
+                        .bold()
+                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.leading, screenWidth - 290)
+                    Text("\(viewModel.formattedCostWithTax) ريال")
+                        .padding(.leading, screenWidth - 130)
+                    Text("الضريبة")
+                        .bold()
+                        .padding(.leading, screenWidth - 110)
+                        .fixedSize(horizontal: true, vertical: false)
+                    Text("\(viewModel.formattedTax) ريال")
+                        .padding(.leading, screenWidth - 130)
+                    Text("الاجمالي")
+                        .bold()
+                        .padding(.leading, screenWidth - 110)
+                        .fixedSize(horizontal: true, vertical: false)
+                    Text("\(viewModel.formattedTotal) ريال ")
+                        .padding(.leading, screenWidth - 130)
+                        .padding(.bottom, 10)
+                }
+                .frame(maxWidth: .infinity)
+                .foregroundColor(.black)
+                .background(Color.fromRGB(red: 245, green: 242, blue: 237))
+                .cornerRadius(10)
             }
-            .frame(maxWidth: .infinity)
-            .foregroundColor(.black)
-            .background(Color.fromRGB(red: 245, green: 242, blue: 237))
-            .cornerRadius(10)
-        }
-        .padding()
-        .padding(.bottom, 50)
+            .padding()
+        }.ignoresSafeArea(.keyboard, edges: .all)
     }
     
     private func takeScreenshot() -> UIImage {
