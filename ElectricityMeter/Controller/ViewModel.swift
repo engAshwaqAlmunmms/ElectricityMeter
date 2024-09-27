@@ -98,7 +98,7 @@ class ViewModel: ObservableObject {
         return true
     }
     
-    func getTheAmountOfConsumption() -> Result<String, ElectricityMeterError> {
+    private func getTheAmountOfConsumption() -> Result<String, ElectricityMeterError> {
         
         guard readingsForMeters
             .currentReading != 0 else {
@@ -123,22 +123,22 @@ class ViewModel: ObservableObject {
         return .success(consumptionString)
     }
     
-    func getCost(){
+    private func getCost(){
         let newCost = consumption_Amount_For_Main_Meter * selectedElectricityChip
         self.cost = newCost
     }
     
-    func getCostWithTax() {
+    private func getCostWithTax() {
         let newCostWithTax = cost + selectedCutterCapacity
         self.costWithTax = newCostWithTax
     }
     
-    func getTax() {
+    private func getTax() {
         let newTax = costWithTax * 0.15
         self.tax = newTax
     }
     
-    func getTotal() {
+    private func getTotal() {
         let newTotal = tax + costWithTax
         self.total = newTotal
     }
