@@ -77,10 +77,10 @@ class ViewModel: ObservableObject {
         switch result {
         case .success(let amount):
             consumption_Amount_For_Main_Meter_String = amount
-            _ = self.getCost()
-            _ = self.getCostWithTax()
-            _ = self.getTax()
-            _ = self.getTotal()
+            self.getCost()
+            self.getCostWithTax()
+            self.getTax()
+            self.getTotal()
             errorMessage = nil
         case .failure(let error):
             consumption_Amount_For_Main_Meter_String = "0.0"
@@ -128,26 +128,19 @@ class ViewModel: ObservableObject {
         self.cost = newCost
     }
     
-    func getCostWithTax() -> String {
+    func getCostWithTax() {
         let newCostWithTax = cost + selectedCutterCapacity
         self.costWithTax = newCostWithTax
-        
-        return doubleForrmat(doubleValue: costWithTax)
     }
     
-    func getTax() -> String {
+    func getTax() {
         let newTax = costWithTax * 0.15
         self.tax = newTax
-        
-        return String(tax)
-        
     }
     
-    func getTotal() -> String {
+    func getTotal() {
         let newTotal = tax + costWithTax
         self.total = newTotal
-        
-        return String(total)
     }
     
     func doubleForrmat(doubleValue: Double) -> String {
