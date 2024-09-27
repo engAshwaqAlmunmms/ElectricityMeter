@@ -1,0 +1,10 @@
+
+# Electricity Meter
+# This App developed by ASHWAQ ALMUNMMS
+
+## Overview
+The app use MVC (Model-View-Controller) pattern
+
+## Features
+- Calculate the cost of the meter
+- Share the calculation
