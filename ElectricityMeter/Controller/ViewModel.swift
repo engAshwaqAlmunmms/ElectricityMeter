@@ -43,8 +43,21 @@ class ViewModel: ObservableObject {
     @Published var electricityChip: Double = 0.18
     
     var formattedCost: String {
-            return doubleForrmat(doubleValue: cost)
-        }
+        return doubleForrmat(doubleValue: cost)
+    }
+    
+    var formattedTotal: String {
+        return doubleForrmat(doubleValue: total)
+    }
+    
+    var formattedTax: String {
+        return doubleForrmat(doubleValue: tax)
+    }
+    
+    var formattedCostWithTax: String {
+        return doubleForrmat(doubleValue: costWithTax)
+    }
+    
     
     func clearField() {
         consumption_Amount_For_Main_Meter_String = "0.0"
@@ -64,7 +77,7 @@ class ViewModel: ObservableObject {
         switch result {
         case .success(let amount):
             consumption_Amount_For_Main_Meter_String = amount
-            self.getCost()
+            _ = self.getCost()
             _ = self.getCostWithTax()
             _ = self.getTax()
             _ = self.getTotal()
@@ -112,29 +125,29 @@ class ViewModel: ObservableObject {
     
     func getCost(){
         let newCost = consumption_Amount_For_Main_Meter * selectedElectricityChip
-            self.cost = newCost
+        self.cost = newCost
     }
     
     func getCostWithTax() -> String {
-            let newCostWithTax = cost + selectedCutterCapacity
-                self.costWithTax = newCostWithTax
-            
-            return doubleForrmat(doubleValue: costWithTax)
+        let newCostWithTax = cost + selectedCutterCapacity
+        self.costWithTax = newCostWithTax
+        
+        return doubleForrmat(doubleValue: costWithTax)
     }
     
     func getTax() -> String {
-            let newTax = costWithTax * 0.15
-                self.tax = newTax
-            
-            return String(tax)
+        let newTax = costWithTax * 0.15
+        self.tax = newTax
+        
+        return String(tax)
         
     }
     
     func getTotal() -> String {
-            let newTotal = tax + costWithTax
-                self.total = newTotal
-            
-            return String(total)
+        let newTotal = tax + costWithTax
+        self.total = newTotal
+        
+        return String(total)
     }
     
     func doubleForrmat(doubleValue: Double) -> String {

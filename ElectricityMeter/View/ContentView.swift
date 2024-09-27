@@ -15,12 +15,14 @@ struct ContentView: View {
     private var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
     @State var screenshotImage: UIImage?
     @State private var isSheetPresented = false
-    
+    let screenWidth = UIScreen.main.bounds.width
+
     var body: some View {
         VStack {
             Text("حساب تكلفة العداد")
                 .bold()
-                .padding(.leading, 260)
+                .padding(.leading, screenWidth - 150)
+                .fixedSize(horizontal: true, vertical: false)
             HStack {
                 Image(systemName: "plus.circle")
                     .resizable()
@@ -38,9 +40,9 @@ struct ContentView: View {
                         isSheetPresented = true
                     }
             }
-            .padding(.leading, 330)
+            .padding(.leading, screenWidth - 80)
             .sheet(isPresented: $isSheetPresented) {
-                ShareSheet(items: [screenshotImage])
+                ShareSheet(items: [screenshotImage as Any])
             }
         }
         .frame(minWidth: 100, maxWidth: .infinity, minHeight: 100, maxHeight: .infinity)
@@ -50,13 +52,15 @@ struct ContentView: View {
         VStack {
             VStack(alignment: .center) {
                 Text("القراءة الحالية لعداد الشقة الاولى")
-                    .padding(.leading, 180)
+                    .padding(.leading, screenWidth - 250)
+                    .fixedSize(horizontal: true, vertical: false)
                 TextField("", value: $viewModel.readingsForMeters.currentReading,
                           format: .number)
                 .textFieldStyle(.roundedBorder)
                 .focused($keyboardIsDismiss)
                 Text("القراءة السابقة لعداد الشقة الاولى")
-                    .padding(.leading, 170)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.leading, screenWidth - 250)
                 TextField("", value: $viewModel.readingsForMeters.previousReading, format: .number)
                     .textFieldStyle(.roundedBorder)
                     .focused($keyboardIsDismiss)
@@ -77,6 +81,7 @@ struct ContentView: View {
                         keyboardIsDismiss = false
                     }
                 Text("الشريحة")
+                    .fixedSize(horizontal: true, vertical: false)
             }.frame(height: 100)
             
             HStack {
@@ -92,36 +97,41 @@ struct ContentView: View {
                         keyboardIsDismiss = false
                     }
                 Text("سعة القاطع")
+                    .fixedSize(horizontal: true, vertical: false)
             }.frame(height: 100)
             
             VStack {
                 Text("وحدة")
-                    .padding(.leading, 325)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.leading, screenWidth - 90)
                     .padding(.top, 10)
                     .bold()
                 Text("\(viewModel.consumption_Amount_For_Main_Meter_String ?? "")")
-                    .padding(.leading, 340)
+                    .padding(.leading, screenWidth - 100)
                 Text("عرض قيمة التكلفة")
-                    .padding(.leading, 235)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.leading, screenWidth - 180)
                     .bold()
                 Text("\(viewModel.formattedCost) ريال ")
-                    .padding(.leading, 300)
+                    .padding(.leading, screenWidth - 130)
                 Text("قيمة التكلفة مع رسوم تكلفة العداد")
                     .bold()
                     .fixedSize(horizontal: true, vertical: false)
-                    .padding(.leading, 120)
-                Text("\(viewModel.costWithTax) ريال")
-                    .padding(.leading, 250)
+                    .padding(.leading, screenWidth - 290)
+                Text("\(viewModel.formattedCostWithTax) ريال")
+                    .padding(.leading, screenWidth - 130)
                 Text("الضريبة")
                     .bold()
-                    .padding(.leading, 300)
-                Text("\(viewModel.tax) ريال")
-                    .padding(.leading, 250)
+                    .padding(.leading, screenWidth - 110)
+                    .fixedSize(horizontal: true, vertical: false)
+                Text("\(viewModel.formattedTax) ريال")
+                    .padding(.leading, screenWidth - 130)
                 Text("الاجمالي")
                     .bold()
-                    .padding(.leading, 300)
-                Text("\(viewModel.total) ريال ")
-                    .padding(.leading, 250)
+                    .padding(.leading, screenWidth - 110)
+                    .fixedSize(horizontal: true, vertical: false)
+                Text("\(viewModel.formattedTotal) ريال ")
+                    .padding(.leading, screenWidth - 130)
                     .padding(.bottom, 10)
             }
             .frame(maxWidth: .infinity)
@@ -160,3 +170,6 @@ public extension Color {
     }
 }
 
+#Preview {
+    ContentView()
+}
