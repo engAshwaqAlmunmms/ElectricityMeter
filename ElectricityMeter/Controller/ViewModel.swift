@@ -47,7 +47,7 @@ class ViewModel: ObservableObject {
         }
     
     func clearField() {
-        consumption_Amount_For_Main_Meter_String = ""
+        consumption_Amount_For_Main_Meter_String = "0.0"
         total = 0
         tax = 0
         costWithTax = 0
@@ -70,7 +70,7 @@ class ViewModel: ObservableObject {
             _ = self.getTotal()
             errorMessage = nil
         case .failure(let error):
-            consumption_Amount_For_Main_Meter_String = ""
+            consumption_Amount_For_Main_Meter_String = "0.0"
             errorMessage = error.localizedDescription
         }
     }
