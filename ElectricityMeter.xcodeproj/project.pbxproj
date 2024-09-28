@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		ED932A512CA6F96100811499 /* #  in Resources */ = {isa = PBXBuildFile; fileRef = ED932A502CA6F96100811499 /* #  */; };
+		ED932A512CA6F96100811499 /* Read Me in Resources */ = {isa = PBXBuildFile; fileRef = ED932A502CA6F96100811499 /* Read Me */; };
 		ED93BBCF2CA1D84400A9D638 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED93BBCE2CA1D84400A9D638 /* ShareSheet.swift */; };
 		EDB590FB2C94FC3300CE9460 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB590FA2C94FC3300CE9460 /* ViewModel.swift */; };
 		EDB590FD2C94FCEE00CE9460 /* ReadingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB590FC2C94FCEE00CE9460 /* ReadingsModel.swift */; };
@@ -39,7 +39,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		ED932A502CA6F96100811499 /* #  */ = {isa = PBXFileReference; lastKnownFileType = text; path = "# "; sourceTree = "<group>"; };
+		ED932A502CA6F96100811499 /* Read Me */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Read Me"; sourceTree = "<group>"; };
 		ED93BBCE2CA1D84400A9D638 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		EDB590FA2C94FC3300CE9460 /* ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		EDB590FC2C94FCEE00CE9460 /* ReadingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingsModel.swift; sourceTree = "<group>"; };
@@ -119,7 +119,7 @@
 		EDE5B6552C6FB8BD00B5354B = {
 			isa = PBXGroup;
 			children = (
-				ED932A502CA6F96100811499 /* #  */,
+				ED932A502CA6F96100811499 /* Read Me */,
 				EDE5B6602C6FB8BD00B5354B /* ElectricityMeter */,
 				EDE5B6712C6FB8BF00B5354B /* ElectricityMeterTests */,
 				EDE5B67B2C6FB8BF00B5354B /* ElectricityMeterUITests */,
@@ -282,7 +282,7 @@
 			files = (
 				EDE5B6692C6FB8BF00B5354B /* Preview Assets.xcassets in Resources */,
 				EDE5B6662C6FB8BF00B5354B /* Assets.xcassets in Resources */,
-				ED932A512CA6F96100811499 /* #  in Resources */,
+				ED932A512CA6F96100811499 /* Read Me in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
