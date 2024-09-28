@@ -47,7 +47,7 @@ struct ContentView: View {
                     ShareSheet(items: [screenshotImage as Any])
                 }
             }
-            .frame(width: 400, height: 60)
+            .frame(width: UIScreen.main.bounds.width, height: 60)
             .padding(.top, 40)
             .background(Color.fromRGB(red: 255, green: 165, blue: 73))
             
