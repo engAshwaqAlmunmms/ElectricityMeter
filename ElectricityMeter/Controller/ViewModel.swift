@@ -38,8 +38,8 @@ class ViewModel: ObservableObject {
     @Published var total: Double = 0.0
     @Published var errorMessage: String?
     @Published var selectedElectricityChip: Double = 0.18
-    @Published var selectedCutterCapacity: Double = 15.0
-    @Published var cutterCapacity: Double = 15.0
+    @Published var selectedCutterCapacity: Double = 5.0
+    @Published var cutterCapacity: Double = 5.0
     @Published var electricityChip: Double = 0.18
     @Published var currentReadingText = ""
     @Published var previousReadingText = ""
@@ -68,7 +68,7 @@ class ViewModel: ObservableObject {
         costWithTax = 0
         cost = 0
         electricityChip = 0.18
-        cutterCapacity = 15.0
+        cutterCapacity = 5.0
         currentReadingText = ""
         previousReadingText = ""
     }
@@ -83,7 +83,7 @@ class ViewModel: ObservableObject {
             self.getCostWithTax()
             self.getTax()
             self.getTotal()
-            errorMessage = nil
+            errorMessage = ""
         case .failure(let error):
             consumption_Amount_For_Main_Meter_String = "0.0"
             errorMessage = error.localizedDescription
@@ -129,7 +129,8 @@ class ViewModel: ObservableObject {
     }
     
     private func getCostWithTax() {
-        let newCostWithTax = cost + selectedCutterCapacity
+        let selectedCutterCapacityAfterDevidedOn2 = selectedCutterCapacity / 2
+        let newCostWithTax = cost + selectedCutterCapacityAfterDevidedOn2
         self.costWithTax = newCostWithTax
     }
     

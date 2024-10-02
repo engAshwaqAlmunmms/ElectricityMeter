@@ -14,7 +14,7 @@ struct ContentView: View {
     @State private var screenshotImage: UIImage?
     @State private var isSheetPresented = false
     private var electricityChips: [Double] = [0.18, 0.30]
-    private var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
+    private var cutterCapacities: [Double] = [5.0, 7.5, 10.5, 11.0 , 12.5 , 15.0]
     private let screenWidth = UIScreen.main.bounds.width
     
     var body: some View {
@@ -77,6 +77,10 @@ struct ContentView: View {
                             viewModel.previousReadingText = String(filtered.prefix(6))
                             viewModel.readingsForMeters.previousReading = Double(newValue) ?? 0.0
                         }
+                    if viewModel.errorMessage != nil {
+                        Text("\(viewModel.errorMessage ?? "")")
+                            .foregroundColor(.red)
+                    }
                 }
                 .padding(.top, 100)
                 .onChange(of: viewModel.readingsForMeters) { oldValue, newValue in
@@ -103,7 +107,7 @@ struct ContentView: View {
                             viewModel.handleConsumption()
                             keyboardIsDismiss = false
                         }
-                    Text("الشريحة")
+                    Text("استهلاك الشريحة")
                         .fixedSize(horizontal: true, vertical: false)
                 }.frame(height: 100)
                 
@@ -119,7 +123,7 @@ struct ContentView: View {
                             viewModel.handleConsumption()
                             keyboardIsDismiss = false
                         }
-                    Text("سعة القاطع")
+                    Text("رسوم الخدمة")
                         .fixedSize(horizontal: true, vertical: false)
                 }.frame(height: 100)
                 
