@@ -71,7 +71,15 @@ struct ContentView: View {
                 .onChange(of: viewModel.readingsForMeters) { oldValue, newValue in
                     viewModel.handleConsumption()
                 }
-                
+                .keyboardType(.numberPad)
+                .toolbar {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("Done") {
+                            keyboardIsDismiss = false
+                        }
+                    }
+                }
                 HStack {
                     Picker("", selection: $viewModel.electricityChip) {
                         ForEach(electricityChips, id: \.self) { chip in
@@ -172,8 +180,4 @@ public extension Color {
     static func fromRGB(red: Double, green: Double, blue: Double, opacity: Double = 255) -> Color {
         Color(red: red/255, green: green/255, blue: blue/255, opacity: opacity/255)
     }
-}
-
-#Preview {
-    ContentView()
 }
