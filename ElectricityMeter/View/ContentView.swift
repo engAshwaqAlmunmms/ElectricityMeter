@@ -25,7 +25,7 @@ struct ContentView: View {
                     .padding(.leading, screenWidth - 170)
                     .fixedSize(horizontal: true, vertical: false)
                 HStack {
-                    Image(systemName: "plus.circle")
+                    Image(systemName: "trash.circle")
                         .resizable()
                         .symbolEffect(.pulse, value: 0)
                         .frame(width: 25, height: 25)
