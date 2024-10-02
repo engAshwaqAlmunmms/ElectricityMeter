@@ -8,3 +8,10 @@ The app use MVC (Model-View-Controller) pattern
 ## Features
 - Calculate the cost of the meter
 - Share the calculation
+- clear all fields
+
+
+# We need :-
+
+- change developer name
+- fix for ios 14 and later 

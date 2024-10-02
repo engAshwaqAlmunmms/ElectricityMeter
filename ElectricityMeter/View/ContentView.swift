@@ -128,7 +128,7 @@ struct ContentView: View {
                 }.frame(height: 100)
                 
                 VStack {
-                    Text("وحدة")
+                    Text("كمية استهلاك الوحدات")
                         .fixedSize(horizontal: true, vertical: false)
                         .padding(.leading, screenWidth - 90)
                         .padding(.top, 10)
