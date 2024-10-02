@@ -60,6 +60,8 @@ struct ContentView: View {
                     .textFieldStyle(.roundedBorder)
                     .focused($keyboardIsDismiss)
                     .onChange(of: viewModel.currentReadingText) { oldValue, newValue in
+                        let filtered = newValue.filter { $0.isWholeNumber }
+                        viewModel.currentReadingText = String(filtered.prefix(6))
                         viewModel.readingsForMeters.currentReading = Double(newValue) ?? 0.0
                     }
                     
@@ -71,6 +73,8 @@ struct ContentView: View {
                         .textFieldStyle(.roundedBorder)
                         .focused($keyboardIsDismiss)
                         .onChange(of: viewModel.previousReadingText) { oldValue, newValue in
+                            let filtered = newValue.filter { $0.isWholeNumber }
+                            viewModel.previousReadingText = String(filtered.prefix(6))
                             viewModel.readingsForMeters.previousReading = Double(newValue) ?? 0.0
                         }
                 }
