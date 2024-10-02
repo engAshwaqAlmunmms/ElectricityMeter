@@ -16,7 +16,7 @@ struct ContentView: View {
     private var electricityChips: [Double] = [0.18, 0.30]
     private var cutterCapacities: [Double] = [15.0, 12.5, 11.0, 10.5, 7.5, 5.0]
     private let screenWidth = UIScreen.main.bounds.width
-
+    
     var body: some View {
         GeometryReader { geometry in
             VStack {
@@ -56,16 +56,23 @@ struct ContentView: View {
                     Text("القراءة الحالية لعداد الشقة الاولى")
                         .padding(.leading, screenWidth - 250)
                         .fixedSize(horizontal: true, vertical: false)
-                    TextField("", value: $viewModel.readingsForMeters.currentReading,
-                              format: .number)
+                    TextField("0.0", text: $viewModel.currentReadingText)
                     .textFieldStyle(.roundedBorder)
                     .focused($keyboardIsDismiss)
+                    .onChange(of: viewModel.currentReadingText) { oldValue, newValue in
+                        viewModel.readingsForMeters.currentReading = Double(newValue) ?? 0.0
+                    }
+                    
                     Text("القراءة السابقة لعداد الشقة الاولى")
                         .fixedSize(horizontal: true, vertical: false)
                         .padding(.leading, screenWidth - 250)
-                    TextField("", value: $viewModel.readingsForMeters.previousReading, format: .number)
+                    
+                    TextField("0.0", text: $viewModel.previousReadingText)
                         .textFieldStyle(.roundedBorder)
                         .focused($keyboardIsDismiss)
+                        .onChange(of: viewModel.previousReadingText) { oldValue, newValue in
+                            viewModel.readingsForMeters.previousReading = Double(newValue) ?? 0.0
+                        }
                 }
                 .padding(.top, 100)
                 .onChange(of: viewModel.readingsForMeters) { oldValue, newValue in

@@ -41,7 +41,9 @@ class ViewModel: ObservableObject {
     @Published var selectedCutterCapacity: Double = 15.0
     @Published var cutterCapacity: Double = 15.0
     @Published var electricityChip: Double = 0.18
-    
+    @Published var currentReadingText = ""
+    @Published var previousReadingText = ""
+
     var formattedCost: String {
         return doubleForrmat(doubleValue: cost)
     }
@@ -67,8 +69,8 @@ class ViewModel: ObservableObject {
         cost = 0
         electricityChip = 0.18
         cutterCapacity = 15.0
-        readingsForMeters.currentReading = 0
-        readingsForMeters.previousReading = 0
+        currentReadingText = ""
+        previousReadingText = ""
     }
     
     func handleConsumption() {
@@ -116,9 +118,7 @@ class ViewModel: ObservableObject {
             return .failure(.previousReadingGraterThanCurrentReading)
         }
         
-        consumption_Amount_For_Main_Meter = readingsForMeters
-            .currentReading - readingsForMeters
-            .previousReading
+        consumption_Amount_For_Main_Meter = readingsForMeters.currentReading - readingsForMeters.previousReading
         let consumptionString = String(format: "%.2f", consumption_Amount_For_Main_Meter)
         return .success(consumptionString)
     }
