@@ -35,15 +35,15 @@ struct ContentView: View {
                             .resizable()
                             .frame(width: 25, height: 25)
                             .onTapGesture {
-                                screenshotImage = takeScreenshot()
                                 isSheetPresented = true
+                            }
+                            .fullScreenCover(isPresented: $isSheetPresented) {
+                                ShareSheet(items: [takeScreenshot()])
                             }
                     }
                     .padding(.bottom, 20)
                     .padding(.leading, screenWidth - 100)
-                    .sheet(isPresented: $isSheetPresented) {
-                        ShareSheet(items: [screenshotImage as Any])
-                    }
+                   
                 }
                 .frame(width: UIScreen.main.bounds.width + 2, height: 60)
                 .padding(.top, 60)
