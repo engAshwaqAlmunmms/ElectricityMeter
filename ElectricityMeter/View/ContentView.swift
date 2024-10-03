@@ -20,9 +20,9 @@ struct ContentView: View {
         GeometryReader { geometry in
             VStack {
                 VStack {
-                    Text("حساب تكلفة العداد")
+                    Text("حساب تكلفة العداد الأضافي")
                         .bold()
-                        .padding(.leading, screenWidth - 170)
+                        .padding(.leading, screenWidth - 220)
                         .fixedSize(horizontal: true, vertical: false)
                     HStack {
                         Image(systemName: "trash.circle")
