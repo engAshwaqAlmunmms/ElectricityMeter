@@ -179,5 +179,3 @@ public extension Color {
         Color(red: red/255, green: green/255, blue: blue/255, opacity: opacity/255)
     }
 }
-
-
