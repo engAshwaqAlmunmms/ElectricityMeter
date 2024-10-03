@@ -480,7 +480,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ElectricityMeter/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "حساب تكلفة العداد";
+				INFOPLIST_KEY_CFBundleDisplayName = "تكلفة العداد الأضافي";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to your photo library to save screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -514,7 +514,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ElectricityMeter/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "حساب تكلفة العداد";
+				INFOPLIST_KEY_CFBundleDisplayName = "تكلفة العداد الأضافي";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to your photo library to save screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
