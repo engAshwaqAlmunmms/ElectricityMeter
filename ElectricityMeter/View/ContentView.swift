@@ -75,7 +75,7 @@ struct ContentView: View {
                                 viewModel.readingsForMeters.previousReading = Double(newValue) ?? 0.0
                             }
                         
-                        if viewModel.errorMessage != nil {
+                        if viewModel.errorMessage != nil && !viewModel.previousReadingText.isEmpty {
                             Text("\(viewModel.errorMessage ?? "")")
                                 .foregroundColor(.red)
                         }
@@ -103,6 +103,7 @@ struct ContentView: View {
                                 viewModel.selectedElectricityChip = newValue
                                 viewModel.handleConsumption()
                             }
+                        
                         Text("استهلاك الشريحة")
                             .fixedSize(horizontal: true, vertical: false)
                     }.frame(height: 100)
@@ -181,7 +182,7 @@ struct ContentView: View {
     }
     
     func dismissKeyboard() {
-        UIApplication.shared.windows.filter {$0.isKeyWindow}.first?.endEditing(true) // 4
+        UIApplication.shared.windows.filter {$0.isKeyWindow}.first?.endEditing(true)
     }
 }
 
