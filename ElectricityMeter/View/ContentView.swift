@@ -15,14 +15,13 @@ struct ContentView: View {
     private var electricityChips: [Double] = [0.18, 0.30]
     private var cutterCapacities: [Double] = [5.0, 7.5, 10.5, 11.0 , 12.5 , 15.0]
     private let screenWidth = UIScreen.main.bounds.width
-    
+
     var body: some View {
         GeometryReader { geometry in
             VStack {
-                VStack {
+                VStack(alignment: .trailing) {
                     Text("حساب تكلفة العداد الأضافي")
                         .bold()
-                        .padding(.leading, screenWidth - 220)
                         .fixedSize(horizontal: true, vertical: false)
                     HStack {
                         Image(systemName: "trash.circle")
@@ -43,16 +42,14 @@ struct ContentView: View {
                     }
                     .padding(.bottom, 20)
                     .padding(.leading, screenWidth - 100)
-                   
                 }
                 .frame(width: UIScreen.main.bounds.width + 2, height: 60)
                 .padding(.top, 60)
                 .background(Color.fromRGB(red: 255, green: 165, blue: 73))
 
                 VStack {
-                    VStack(alignment: .center) {
+                    VStack(alignment: .trailing) {
                         Text("القراءة الحالية لعداد الشقة الاولى")
-                            .padding(.leading, screenWidth - 250)
                             .fixedSize(horizontal: true, vertical: false)
                         
                         TextField("0.0", text: $viewModel.currentReadingText)
@@ -65,7 +62,6 @@ struct ContentView: View {
                         
                         Text("القراءة السابقة لعداد الشقة الاولى")
                             .fixedSize(horizontal: true, vertical: false)
-                            .padding(.leading, screenWidth - 250)
 
                         TextField("0.0", text: $viewModel.previousReadingText)
                             .textFieldStyle(.roundedBorder)
@@ -85,13 +81,14 @@ struct ContentView: View {
                     }
                     .keyboardType(.asciiCapableNumberPad)
                     .toolbar {
-                            ToolbarItem(placement: .keyboard) {
-                                Button("Done") {
-                                    dismissKeyboard()
-                                }.frame(maxWidth: .infinity, alignment: .leading)
-                            }
+                        ToolbarItem(placement: .keyboard) {
+                            Button("Done") {
+                                dismissKeyboard()
+                            }.frame(maxWidth: .infinity, alignment: .leading)
                         }
-                    
+                    }
+                    .padding([.leading, .trailing])
+
                     HStack {
                         Picker("", selection: $viewModel.electricityChip) {
                             ForEach(electricityChips, id: \.self) { chip in
@@ -106,7 +103,10 @@ struct ContentView: View {
                         
                         Text("استهلاك الشريحة")
                             .fixedSize(horizontal: true, vertical: false)
-                    }.frame(height: 100)
+                            .padding()
+                    }
+                    .frame(width: screenWidth, height: 100)
+                    .padding([.leading, .trailing])
                     
                     HStack {
                         Picker("", selection: $viewModel.cutterCapacity) {
@@ -121,7 +121,10 @@ struct ContentView: View {
                             }
                         Text("رسوم الخدمة")
                             .fixedSize(horizontal: true, vertical: false)
-                    }.frame(height: 100)
+                    }
+                    .frame(height: 100)
+                    .padding([.leading, .trailing])
+                    
                     VStack(alignment: .trailing) {
                         Text("كمية استهلاك الوحدات")
                             .fontWeight(.bold)
@@ -139,12 +142,12 @@ struct ContentView: View {
                             .fontWeight(.bold)
                         Text("\(viewModel.formattedTotal) ريال ")
                     }
-                    .padding()
+                    .font(.footnote)
                     .frame(width: UIScreen.main.bounds.width - 50, alignment: .trailing)
                     .foregroundColor(.black)
                     .background(Color.fromRGB(red: 245, green: 242, blue: 237))
                     .cornerRadius(10)
-                }.padding()
+                }.frame(width: screenWidth)
             }
         }.ignoresSafeArea(.all, edges: .top)
     }
