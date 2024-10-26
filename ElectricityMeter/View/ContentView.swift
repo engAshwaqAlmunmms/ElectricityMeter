@@ -15,6 +15,8 @@ struct ContentView: View {
     private var electricityChips: [Double] = [0.18, 0.30]
     private var cutterCapacities: [Double] = [5.0, 7.5, 10.5, 11.0 , 12.5 , 15.0]
     private let screenWidth = UIScreen.main.bounds.width
+    @State private var openFirstImage = false
+    @State private var openSecondeImage = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -37,7 +39,7 @@ struct ContentView: View {
                                 isSheetPresented = true
                             }
                             .fullScreenCover(isPresented: $isSheetPresented) {
-                                ShareSheet(items: [takeScreenshot()])
+                                ShareSheet(items: [takeScreenshot(), formattedDate()])
                             }
                     }
                     .padding(.bottom, 20)
@@ -46,9 +48,17 @@ struct ContentView: View {
                 .frame(width: UIScreen.main.bounds.width + 2, height: 60)
                 .padding(.top, 60)
                 .background(Color.fromRGB(red: 255, green: 165, blue: 73))
-
+                .blur(radius: openFirstImage || openSecondeImage ? 10: 0)
                 VStack {
                     VStack(alignment: .trailing) {
+                        Text("تكلفة الفاتورة الشهرية للعدادين")
+                            .fixedSize(horizontal: true, vertical: false)
+                        TextField("0.0", text: $viewModel.billMetersText)
+                        .textFieldStyle(.roundedBorder)
+                        .onChange(of: viewModel.billMetersText) { newValue in
+                            viewModel.billMetersText = newValue.replacingOccurrences(of: ",", with: ".")
+
+                        }
                         Text("القراءة الحالية لعداد الشقة الاولى")
                             .fixedSize(horizontal: true, vertical: false)
                         
@@ -59,10 +69,8 @@ struct ContentView: View {
                             viewModel.currentReadingText = String(filtered.prefix(6))
                             viewModel.readingsForMeters.currentReading = Double(newValue) ?? 0.0
                         }
-                        
                         Text("القراءة السابقة لعداد الشقة الاولى")
                             .fixedSize(horizontal: true, vertical: false)
-
                         TextField("0.0", text: $viewModel.previousReadingText)
                             .textFieldStyle(.roundedBorder)
                             .onChange(of: viewModel.previousReadingText) { newValue in
@@ -70,7 +78,6 @@ struct ContentView: View {
                                 viewModel.previousReadingText = String(filtered.prefix(6))
                                 viewModel.readingsForMeters.previousReading = Double(newValue) ?? 0.0
                             }
-                        
                         if viewModel.errorMessage != nil && !viewModel.previousReadingText.isEmpty {
                             Text("\(viewModel.errorMessage ?? "")")
                                 .foregroundColor(.red)
@@ -79,7 +86,7 @@ struct ContentView: View {
                     .onChange(of: viewModel.readingsForMeters) { newValue in
                         viewModel.handleConsumption()
                     }
-                    .keyboardType(.asciiCapableNumberPad)
+                    .keyboardType(.decimalPad)
                     .toolbar {
                         ToolbarItem(placement: .keyboard) {
                             Button("Done") {
@@ -88,7 +95,6 @@ struct ContentView: View {
                         }
                     }
                     .padding([.leading, .trailing])
-
                     HStack {
                         Picker("", selection: $viewModel.electricityChip) {
                             ForEach(electricityChips, id: \.self) { chip in
@@ -100,14 +106,17 @@ struct ContentView: View {
                                 viewModel.selectedElectricityChip = newValue
                                 viewModel.handleConsumption()
                             }
-                        
+                        Image(systemName: "questionmark.circle.fill")
+                            .frame(width: 15, height: 15)
+                            .onTapGesture {
+                                openFirstImage.toggle()
+                            }
                         Text("استهلاك الشريحة")
                             .fixedSize(horizontal: true, vertical: false)
-                            .padding()
+                            .padding(.trailing)
                     }
                     .frame(width: screenWidth, height: 100)
                     .padding([.leading, .trailing])
-                    
                     HStack {
                         Picker("", selection: $viewModel.cutterCapacity) {
                             ForEach(cutterCapacities, id: \.self) { capacity in
@@ -119,7 +128,12 @@ struct ContentView: View {
                                 viewModel.selectedCutterCapacity = newValue
                                 viewModel.handleConsumption()
                             }
-                        Text("رسوم الخدمة")
+                        Image(systemName: "questionmark.circle.fill")
+                            .frame(width: 15, height: 15)
+                            .onTapGesture {
+                                openSecondeImage.toggle()
+                            }
+                        Text("خدمة العداد")
                             .fixedSize(horizontal: true, vertical: false)
                     }
                     .frame(height: 100)
@@ -146,15 +160,48 @@ struct ContentView: View {
                             .fontWeight(.semibold)
                             .font(.system(size: 20))
                         Text("\(viewModel.formattedTotal) ريال ")
+                        Text("‎التكلفة الاجمالية للعداد الاخر")
+                            .fontWeight(.semibold)
+                            .font(.system(size: 20))
+                        Text("\(viewModel.formattedTotalCostForOtherMeter) ريال ")
                     }
                     .frame(width: UIScreen.main.bounds.width - 50, alignment: .trailing)
                     .foregroundColor(.black)
                     .background(Color.fromRGB(red: 245, green: 242, blue: 237))
                     .cornerRadius(10)
                 }.frame(width: screenWidth)
+                 .blur(radius: openFirstImage || openSecondeImage ? 10: 0)
+            }.overlay {
+                if openFirstImage {
+                    helperImages(helpImage: UIImage(named: "firstImage")!)
+                }else if openSecondeImage {
+                    helperImages(helpImage: UIImage(named: "secondImage")!)
+                }
             }
         }.ignoresSafeArea(.all, edges: .top)
     }
+    
+    func helperImages(helpImage: UIImage) -> some View {
+        VStack {
+            Image(systemName: "xmark.circle.fill")
+                .frame(width: 15, height: 15)
+                .onTapGesture {
+                    openFirstImage = false
+                    openSecondeImage = false
+                    dismissKeyboard()
+                }
+            Image(uiImage: helpImage)
+                .resizable()
+                .frame(width: UIScreen.main.bounds.width - 50, height: UIScreen.main.bounds.width - 50)
+                .cornerRadius(10)
+        }
+    }
+    
+    func formattedDate() -> String {
+         let dateFormatter = DateFormatter()
+         dateFormatter.dateStyle = .medium
+         return dateFormatter.string(from: Date())
+     }
     
     private func takeScreenshot() -> UIImage {
         guard let windowScene = UIApplication.shared.connectedScenes
