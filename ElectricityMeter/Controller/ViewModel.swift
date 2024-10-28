@@ -36,6 +36,7 @@ class ViewModel: ObservableObject {
     @Published var costWithTax: Double = 0.0
     @Published var tax: Double = 0.0
     @Published var total: Double = 0.0
+    @Published var totalCostForOtherMeter: Double = 0.0
     @Published var errorMessage: String?
     @Published var selectedElectricityChip: Double = 0.18
     @Published var selectedCutterCapacity: Double = 5.0
@@ -43,7 +44,8 @@ class ViewModel: ObservableObject {
     @Published var electricityChip: Double = 0.18
     @Published var currentReadingText = ""
     @Published var previousReadingText = ""
-
+    @Published var billMetersText = ""
+    
     var formattedCost: String {
         return doubleForrmat(doubleValue: cost)
     }
@@ -60,6 +62,9 @@ class ViewModel: ObservableObject {
         return doubleForrmat(doubleValue: costWithTax)
     }
     
+    var formattedTotalCostForOtherMeter: String {
+        return doubleForrmat(doubleValue: totalCostForOtherMeter)
+    }
     
     func clearField() {
         consumption_Amount_For_Main_Meter_String = "0.0"
@@ -71,6 +76,8 @@ class ViewModel: ObservableObject {
         cutterCapacity = 5.0
         currentReadingText = ""
         previousReadingText = ""
+        billMetersText = ""
+        totalCostForOtherMeter = 0
     }
     
     func handleConsumption() {
@@ -83,6 +90,7 @@ class ViewModel: ObservableObject {
             self.getCostWithTax()
             self.getTax()
             self.getTotal()
+            self.getTotalCostForOtherMeter()
             errorMessage = ""
         case .failure(let error):
             consumption_Amount_For_Main_Meter_String = "0.0"
@@ -142,6 +150,11 @@ class ViewModel: ObservableObject {
     private func getTotal() {
         let newTotal = tax + costWithTax
         self.total = newTotal
+    }
+    
+    private func getTotalCostForOtherMeter() {
+        let newTotal = (Double(billMetersText) ?? 0.0) - total 
+        self.totalCostForOtherMeter = newTotal
     }
     
     func doubleForrmat(doubleValue: Double) -> String {
