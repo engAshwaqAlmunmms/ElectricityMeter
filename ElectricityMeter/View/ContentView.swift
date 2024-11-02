@@ -198,6 +198,7 @@ struct ContentView: View {
             Image(systemName: "xmark.circle.fill")
                 .resizable()
                 .frame(width: 35, height: 35)
+                .foregroundColor(.black)
                 .onTapGesture {
                     openHelperImages.toggle()
                     openFirstImage = false
