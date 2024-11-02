@@ -41,7 +41,6 @@ struct ContentView: View {
                         .fullScreenCover(isPresented: $isSheetPresented) {
                             ShareSheet(items: [takeScreenshot(), formattedDate()])
                         }
-                        .disabled(openHelperImages)
                 }
                 .padding(.bottom, 20)
                 .padding(.leading, screenWidth - 100)
@@ -86,6 +85,25 @@ struct ContentView: View {
                             Text("\(viewModel.errorMessage ?? "")")
                                 .foregroundColor(.red)
                         }
+                        
+                        HStack {
+                            Image(systemName: "questionmark.circle.fill")
+                                .frame(width: 15, height: 15)
+                                .onTapGesture {
+                                    dismissKeyboard()
+                                    openSecondImage.toggle()
+                                }
+                            Text("خدمة العداد")
+                                .fixedSize(horizontal: true, vertical: false)
+                        }
+                        
+                        TextField("0.0", text: $viewModel.cutterCapacityText)
+                            .textFieldStyle(.roundedBorder)
+                            .onChange(of: viewModel.cutterCapacityText) { newValue in
+                                let filtered = newValue.filter { $0.isWholeNumber }
+                                viewModel.cutterCapacity = Double(newValue) ?? 0.0
+                                viewModel.handleConsumption()
+                            }
                     }
                     .onChange(of: viewModel.readingsForMeters) { newValue in
                         viewModel.handleConsumption()
@@ -123,31 +141,6 @@ struct ContentView: View {
                             .padding(.trailing)
                     }
                     .frame(width: screenWidth, height: 100)
-                    .padding([.leading, .trailing])
-                    
-                    HStack {
-                        Picker("", selection: $viewModel.cutterCapacity) {
-                            ForEach(cutterCapacities, id: \.self) { capacity in
-                                Text("\(viewModel.doubleForrmat(doubleValue: capacity))")
-                                    .tag(capacity)
-                            }
-                        }
-                        .padding(.trailing, 20)
-                        .pickerStyle(WheelPickerStyle())
-                        .onChange(of: viewModel.cutterCapacity) { newValue in
-                            viewModel.selectedCutterCapacity = newValue
-                            viewModel.handleConsumption()
-                        }
-                        Image(systemName: "questionmark.circle.fill")
-                            .frame(width: 15, height: 15)
-                            .onTapGesture {
-                                dismissKeyboard()
-                                openSecondImage.toggle()
-                            }
-                        Text("خدمة العداد")
-                            .fixedSize(horizontal: true, vertical: false)
-                    }
-                    .frame(height: 100)
                     .padding([.leading, .trailing])
                     
                     VStack(alignment: .trailing) {
@@ -207,7 +200,7 @@ struct ContentView: View {
                 .resizable()
                 .frame(width: 35, height: 35)
                 .onTapGesture {
-                    openHelperImages = true
+                    openHelperImages.toggle()
                     openFirstImage = false
                     openSecondImage = false
                 }
