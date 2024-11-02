@@ -13,7 +13,6 @@ struct ContentView: View {
     @State private var screenshotImage: UIImage?
     @State private var isSheetPresented = false
     private var electricityChips: [Double] = [0.18, 0.30]
-    private var cutterCapacities: [Double] = [5.0, 7.5, 10.5, 11.0 , 12.5 , 15.0]
     private let screenWidth = UIScreen.main.bounds.width
     @State private var openFirstImage = false
     @State private var openSecondImage = false
