@@ -67,18 +67,22 @@ class ViewModel: ObservableObject {
     }
     
     func clearField() {
-        consumption_Amount_For_Main_Meter_String = "0.0"
-        total = 0
-        tax = 0
-        costWithTax = 0
-        cost = 0
-        electricityChip = 0.18
-        cutterCapacity = 0.0
-        cutterCapacityText = ""
-        currentReadingText = ""
-        previousReadingText = ""
-        billMetersText = ""
-        totalCostForOtherMeter = 0
+        DispatchQueue.main.async {
+            self.consumption_Amount_For_Main_Meter_String = "0.0"
+            self.total = 0
+            self.tax = 0
+            self.costWithTax = 0
+            self.cost = 0
+            self.electricityChip = 0.18
+            self.cutterCapacity = 0.0
+            self.cutterCapacityText = ""
+            self.currentReadingText = ""
+            self.previousReadingText = ""
+            self.billMetersText = ""
+            self.totalCostForOtherMeter = 0
+            self.readingsForMeters.currentReading = 0.0
+            self.readingsForMeters.previousReading = 0.0
+        }
     }
     
     func handleConsumption() {
@@ -154,7 +158,7 @@ class ViewModel: ObservableObject {
     }
     
     private func getTotalCostForOtherMeter() {
-        let newTotal = (Double(billMetersText) ?? 0.0) - total 
+        let newTotal = abs(total - (Double(billMetersText) ?? 0.0))
         self.totalCostForOtherMeter = newTotal
     }
     

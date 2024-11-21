@@ -16,8 +16,8 @@ struct ContentView: View {
     private let screenWidth = UIScreen.main.bounds.width
     @State private var openFirstImage = false
     @State private var openSecondImage = false
-    @State private var openHelperImages = false
-
+    @State private var openThirdImage = false
+    
     var body: some View {
         VStack {
             VStack(alignment: .trailing) {
@@ -47,34 +47,39 @@ struct ContentView: View {
             .frame(width: UIScreen.main.bounds.width + 2, height: 60)
             .padding(.top, 60)
             .background(Color.fromRGB(red: 255, green: 165, blue: 73))
-            .blur(radius: openFirstImage || openSecondImage ? 10: 0)
+            .blur(radius: openFirstImage || openSecondImage || openThirdImage ? 10: 0)
             List {
                 VStack {
                     VStack(alignment: .trailing) {
-                        Text("تكلفة الفاتورة الشهرية للعدادين")
-                            .fixedSize(horizontal: true, vertical: false)
+                        HStack {
+                            Image(systemName: "questionmark.circle.fill")
+                                .frame(width: 15, height: 15)
+                                .onTapGesture {
+                                    dismissKeyboard()
+                                    openThirdImage.toggle()
+                                }
+                            Text("تكلفة الفاتورة الشهرية للعدادين")
+                                .fixedSize(horizontal: true, vertical: false)
+                        }
                         TextField("0.0", text: $viewModel.billMetersText)
                             .textFieldStyle(.roundedBorder)
-                            .disabled(openHelperImages)
                             .onChange(of: viewModel.billMetersText) { newValue in
                                 viewModel.billMetersText = newValue.replacingOccurrences(of: ",", with: ".")
                             }
-                        Text("القراءة الحالية لعداد الشقة الاولى")
+                        Text("القراءة الحالية للعداد الاضافي")
                             .fixedSize(horizontal: true, vertical: false)
                         
                         TextField("0.0", text: $viewModel.currentReadingText)
                             .textFieldStyle(.roundedBorder)
-                            .disabled(openHelperImages)
                             .onChange(of: viewModel.currentReadingText) { newValue in
                                 let filtered = newValue.filter { $0.isWholeNumber }
                                 viewModel.currentReadingText = String(filtered.prefix(6))
                                 viewModel.readingsForMeters.currentReading = Double(newValue) ?? 0.0
                             }
-                        Text("القراءة السابقة لعداد الشقة الاولى")
+                        Text("القراءة السابقة للعداد الاضافي")
                             .fixedSize(horizontal: true, vertical: false)
                         TextField("0.0", text: $viewModel.previousReadingText)
                             .textFieldStyle(.roundedBorder)
-                            .disabled(openHelperImages)
                             .onChange(of: viewModel.previousReadingText) { newValue in
                                 let filtered = newValue.filter { $0.isWholeNumber }
                                 viewModel.previousReadingText = String(filtered.prefix(6))
@@ -99,7 +104,7 @@ struct ContentView: View {
                         TextField("0.0", text: $viewModel.cutterCapacityText)
                             .textFieldStyle(.roundedBorder)
                             .onChange(of: viewModel.cutterCapacityText) { newValue in
-                                let filtered = newValue.filter { $0.isWholeNumber }
+                                _ = newValue.filter { $0.isWholeNumber }
                                 viewModel.cutterCapacity = Double(newValue) ?? 0.0
                                 viewModel.handleConsumption()
                             }
@@ -163,7 +168,7 @@ struct ContentView: View {
                             .fontWeight(.semibold)
                             .font(.system(size: 20))
                         Text("\(viewModel.formattedTotal) ريال ")
-                        Text("‎التكلفة الاجمالية للعداد الاخر")
+                        Text("‎اجمالي التكلفة للعداد الاضافي")
                             .fontWeight(.semibold)
                             .font(.system(size: 20))
                         Text("\(viewModel.formattedTotalCostForOtherMeter) ريال ")
@@ -173,7 +178,7 @@ struct ContentView: View {
                     .background(Color.fromRGB(red: 245, green: 242, blue: 237))
                     .cornerRadius(10)
                 }.frame(width: screenWidth)
-                    .blur(radius: openFirstImage || openSecondImage ? 10: 0)
+                    .blur(radius: openFirstImage || openSecondImage || openThirdImage ? 10: 0)
                     .listRowSeparator(.hidden)
             }
             .listStyle(.plain)
@@ -182,6 +187,8 @@ struct ContentView: View {
                     helperImages(helpImage: UIImage(named: "secondImage")!)
                 }else if openSecondImage {
                     helperImages(helpImage: UIImage(named: "firstImage")!)
+                } else if openThirdImage {
+                    helperImages(helpImage: UIImage(named: "thirdImage")!)
                 }
             }
         }
@@ -200,16 +207,16 @@ struct ContentView: View {
                 .frame(width: 35, height: 35)
                 .foregroundColor(.black)
                 .onTapGesture {
-                    openHelperImages.toggle()
                     openFirstImage = false
                     openSecondImage = false
+                    openThirdImage = false
                 }
         }
     }
     
     func formattedDate() -> String {
         let dateFormatter = DateFormatter()
-        dateFormatter.dateStyle = .medium
+        dateFormatter.dateFormat = "dd/MM/yyyy"
         return dateFormatter.string(from: Date())
     }
     
